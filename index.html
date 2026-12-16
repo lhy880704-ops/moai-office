@@ -6,6 +6,14 @@
 <title>모아이 스튜디오 · MOAI STUDIO</title>
 <meta name="description" content="모아이의 1인 AI 오피스 — 셀리(피클)·뮤즈·클로드가 함께 일하는 실시간 스튜디오" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>" />
+<!-- PWA: 홈 화면에 앱처럼 설치 -->
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#e6f2ff" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="모아이 스튜디오" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{
@@ -1193,6 +1201,16 @@
   })();
 
 })();
+</script>
+<script>
+/* ================= PWA: 서비스 워커 등록 (앱 설치용) ================= */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){
+    navigator.serviceWorker.register('sw.js', { scope: '/moai-office/' }).catch(function(err){
+      console.warn('[PWA] 서비스 워커 등록 실패', err);
+    });
+  });
+}
 </script>
 </body>
 </html>
