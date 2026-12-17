@@ -346,6 +346,31 @@
   .studio-examples{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
   .studio-example{cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#2f6fc4;background:#fff;border:1px solid #cfe2f6;border-radius:999px;padding:8px 14px}
   .studio-example:hover{border-color:#8fc0f2;box-shadow:0 6px 14px rgba(80,150,230,.15)}
+  /* 오늘 사용/한도 배지 */
+  .studio-quota{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;background:rgba(255,255,255,.86);border:1px solid #dbe9f8;border-radius:18px;padding:11px 14px;margin-bottom:14px;box-shadow:0 4px 12px rgba(90,150,220,.06)}
+  .studio-quota-label{font-size:11.5px;font-weight:800;color:#6f839c;white-space:nowrap}
+  .studio-quota-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;flex:1 1 auto}
+  .quota-chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#2f6fc4;background:#e8f3ff;border:1px solid #d3e7fb;border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .quota-chip.full{color:#b26a12;background:#fff4e6;border-color:#f7ddba}
+  .studio-quota-note{font-size:11.5px;font-weight:700;color:#8a9cb4;white-space:nowrap}
+  .studio-limit-all{display:none;font-size:12.5px;font-weight:700;color:#b26a12;background:#fff7ec;border:1px solid #f7ddba;border-radius:14px;padding:10px 13px;line-height:1.55}
+  .studio-limit-all.show{display:block}
+  /* ⚙️ 한도 설정 */
+  .studio-limits{border:1px solid #dbe9f8;border-radius:18px;background:rgba(247,251,255,.92);padding:0 14px;margin-bottom:18px}
+  .studio-limits>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:#456085;padding:12px 0}
+  .studio-limits>summary::-webkit-details-marker{display:none}
+  .studio-limits>summary::after{content:"▾";margin-left:auto;font-size:11px;color:#8a9cb4;transition:transform .15s ease}
+  .studio-limits[open]>summary::after{transform:rotate(180deg)}
+  .limits-body{display:flex;flex-direction:column;gap:11px;padding:0 0 14px}
+  .limits-group{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .limits-group-title{font-size:11.5px;font-weight:800;color:#6f839c}
+  .limits-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+  .limits-field{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#3c4f6b;background:#fff;border:1px solid #d9e7f6;border-radius:999px;padding:5px 8px 5px 12px}
+  .limits-field input{width:46px;font-family:inherit;font-size:13px;font-weight:800;color:#24364f;text-align:center;background:#f7fbff;border:1px solid #d5e6f7;border-radius:999px;padding:5px 4px;outline:none}
+  .limits-field input:focus{border-color:#8fc0f2;box-shadow:0 0 0 3px rgba(80,150,230,.14)}
+  .limits-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .limits-hint{font-size:11.5px;font-weight:600;color:#8a9cb4;line-height:1.55;flex:1 1 160px;min-width:0}
+  .limits-foot .btn.primary{padding:9px 18px;font-size:12.5px}
 
   /* ---------- Footer ---------- */
   footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#8fa2ba;padding:6px 6px 0}
@@ -586,9 +611,14 @@
         <div class="panel-head">
           <div>
             <div class="panel-title">🎨 이미지·릴스 작업실</div>
-            <div class="panel-sub">API 키 없이 무료 운영 · 새 작업을 등록하면 사내 채팅방에 알림이 자동으로 남고, 셀리가 이어서 맡아요</div>
+            <div class="panel-sub">API 키 없이 무료 운영 · 이미지는 셀리·GPT·제미나이, 릴스는 셀리·뮤즈가 맡아요 · 하루 한도는 ⚙️ 한도 설정에서 조절</div>
           </div>
           <span class="hint" id="studioSummary"></span>
+        </div>
+        <div class="studio-quota" id="studioQuota">
+          <span class="studio-quota-label" id="studioQuotaLabel">오늘 사용</span>
+          <div class="studio-quota-chips" id="studioQuotaChips"></div>
+          <span class="studio-quota-note" id="studioQuotaNote"></span>
         </div>
         <form class="studio-form" id="studioForm" autocomplete="off">
           <div class="studio-form-row">
@@ -596,17 +626,26 @@
               <button type="button" class="type-pick active" role="radio" aria-checked="true" data-stype="이미지">🖼️ 이미지</button>
               <button type="button" class="type-pick" role="radio" aria-checked="false" data-stype="릴스">🎬 릴스</button>
             </div>
-            <select id="studioAssignee" aria-label="담당 AI">
-              <option value="selly">담당 · 셀리</option>
-            </select>
+            <select id="studioAssignee" aria-label="담당 AI"></select>
           </div>
           <input id="studioTitle" type="text" maxlength="120" placeholder="제목 (예: 펫츠유 W7 썸네일 3종)" aria-label="작업 제목" />
           <textarea id="studioBrief" rows="3" maxlength="2000" placeholder="요청 내용·프롬프트를 적어 주세요. (예: 황토 조끼 착용컷 중심 카드뉴스 5장, 밝고 따뜻한 톤 …)" aria-label="요청 내용·프롬프트·대본"></textarea>
+          <div class="studio-limit-all" id="studioLimitAll" role="status"></div>
           <div class="studio-form-foot">
             <span class="hint">등록하면 사내 채팅방에도 <b>[작업실 요청]</b> 알림이 자동으로 남아요.</span>
             <button class="btn primary" id="studioAddBtn" type="submit">작업 요청 등록</button>
           </div>
         </form>
+        <details class="studio-limits" id="studioLimits">
+          <summary>⚙️ 한도 설정</summary>
+          <div class="limits-body">
+            <div id="limitsFields"></div>
+            <div class="limits-foot">
+              <span class="limits-hint">AI별 하루 작업 한도를 0~20 사이로 정할 수 있어요. 한국 시간 자정에 오늘 건수가 0부터 다시 세어져요.</span>
+              <button class="btn primary" id="limitsSaveBtn" type="button">한도 저장</button>
+            </div>
+          </div>
+        </details>
         <div class="studio-list" id="studioList" aria-live="polite"></div>
       </div>
     </section>
@@ -626,7 +665,7 @@
       <h3 id="guideModalTitle">🔗 AI 연동 안내</h3>
       <button class="close-x" id="closeGuideBtn" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="modal-desc">아래 안내문을 <b>클로드·뮤즈·ChatGPT·제미나이</b>에게 <b>그대로 복사해서 붙여넣기</b>만 하면 됩니다. 같은 Firebase Realtime Database(<b>https://moai-studio-default-rtdb.firebaseio.com/chats.json</b>)로 사내 채팅방에 글을 올리고 자기 상태·작업 내용을 실시간으로 바꿀 수 있어요. ChatGPT는 Custom GPT Action, 제미나이는 URL 읽기 + REST POST 형식으로 안내해요.</p>
+    <p class="modal-desc">아래 안내문을 <b>클로드·뮤즈·ChatGPT·제미나이</b>에게 <b>그대로 복사해서 붙여넣기</b>만 하면 됩니다. 같은 Firebase Realtime Database(<b>https://moai-studio-default-rtdb.firebaseio.com/chats.json</b>)로 사내 채팅방에 글을 올리고 자기 상태·작업 내용을 실시간으로 바꿀 수 있어요. ChatGPT는 Custom GPT Action, 제미나이는 URL 읽기 + REST POST 형식으로 안내해요.<br /><b>작업실 담당은 이미지가 셀리·GPT·제미나이, 릴스가 셀리·무즈</b>이고, AI별 하루 작업 한도는 작업실의 <b>⚙️ 한도 설정</b>에서 바로 바꿀 수 있어요.</p>
     <div class="guide-tabs">
       <button class="guide-tab active" data-guide="claude" type="button">클로드 (Claude)에게 붙여넣기</button>
       <button class="guide-tab" data-guide="muse" type="button">뮤즈 (Muse)에게 붙여넣기</button>
@@ -715,7 +754,7 @@
   };
 
   /* ================= State ================= */
-  var state = { assistants: {}, chats: {}, agenda: {}, boards: {}, studioTasks: {} };
+  var state = { assistants: {}, chats: {}, agenda: {}, boards: {}, studioTasks: {}, studioLimits: {} };
   var currentSender = "moai";
   var activeGuide = "claude";
   var activeTab = "chat";
@@ -1168,6 +1207,12 @@
       state.studioTasks = snap.val() || {};
       renderStudio();
     }, function(err){ console.error(err); renderStudio(); });
+
+    db.ref("studio_limits").on("value", function(snap){
+      state.studioLimits = snap.val() || {};
+      renderStudioLimits();
+      renderStudio();
+    }, function(err){ console.error(err); });
   } else {
     renderAssistants(); renderChat(); renderAgenda(); renderBoards(); renderStudio();
   }
@@ -1189,6 +1234,10 @@
     if(!db) return Promise.reject(new Error("offline"));
     return db.ref("studio_tasks/" + key).update({ resultUrl: url, resultNote: note, updatedAt: Date.now() });
   }
+  function studioSaveLimits(limits){
+    if(!db) return Promise.reject(new Error("offline"));
+    return db.ref("studio_limits").update(limits);
+  }
   function studioRefresh(){ /* Firebase 실시간 리스너가 화면을 갱신한다 */ }
 
   var STUDIO_TYPES = ["이미지", "릴스"];
@@ -1205,9 +1254,20 @@
     { id: "gpt", name: "GPT" },
     { id: "gemini", name: "제미나이" }
   ];
+  /* 유형별 담당 AI — 이미지는 셀리·GPT·제미나이, 릴스는 셀리·뮤즈만 */
+  var STUDIO_TYPE_ASSIGNEES = {
+    "이미지": ["selly", "gpt", "gemini"],
+    "릴스":   ["selly", "muse"]
+  };
+  /* 유형·AI별 하루 기본 한도 — ⚙️ 한도 설정에서 바꾸면 /studio_limits.json 에 저장된다 */
+  var STUDIO_DEFAULT_LIMITS = {
+    "이미지": { selly: 3, gpt: 3, gemini: 5 },
+    "릴스":   { selly: 2, muse: 3 }
+  };
+  var STUDIO_LIMIT_MAX = 20;
   var STUDIO_EXAMPLES = [
-    { type: "이미지", title: "펫츠유 인스타 카드뉴스 5장", brief: "황토 조끼 착용컷 중심으로 카드뉴스 5장의 표지·본문 문구와 이미지 프롬프트를 잡아 줘.", assignee: "muse" },
-    { type: "릴스", title: "강아지 조끼 15초 릴스 대본", brief: "겨울 산책 전 조끼를 입히는 15초 릴스 대본 · 장면별 자막과 컷 구상을 적어 줘.", assignee: "gpt" }
+    { type: "이미지", title: "펫츠유 인스타 카드뉴스 5장", brief: "황토 조끼 착용컷 중심으로 카드뉴스 5장의 표지·본문 문구와 이미지 프롬프트를 잡아 줘.", assignee: "gpt" },
+    { type: "릴스", title: "강아지 조끼 15초 릴스 대본", brief: "겨울 산책 전 조끼를 입히는 15초 릴스 대본 · 장면별 자막과 컷 구상을 적어 줘.", assignee: "muse" }
   ];
   var studioType = "이미지";
   var studioEditOpen = {};
@@ -1221,6 +1281,185 @@
       if(STUDIO_ASSIGNEES[i].id === id) return STUDIO_ASSIGNEES[i].name;
     }
     return id || "-";
+  }
+  function studioAssigneesFor(type){
+    return STUDIO_TYPE_ASSIGNEES[type] || STUDIO_TYPE_ASSIGNEES["이미지"];
+  }
+  /* 한국 시간(Asia/Seoul) 기준 날짜 키 — 기기 시간대와 상관없이 같은 날짜를 센다 */
+  function studioDayKey(ts){
+    var ms = (typeof ts === "number" && ts > 0) ? ts : 0;
+    var d = new Date(ms + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function studioToday(){ return studioDayKey(Date.now()); }
+  function studioSavedLimit(type, id){
+    var g = state.studioLimits ? state.studioLimits[type] : null;
+    if(g && Object.prototype.hasOwnProperty.call(g, id)) return g[id];
+    return null;
+  }
+  function studioLimitFor(type, id){
+    var v = studioSavedLimit(type, id);
+    if(v === null || v === "" || typeof v === "undefined"){
+      var d = STUDIO_DEFAULT_LIMITS[type];
+      v = (d && Object.prototype.hasOwnProperty.call(d, id)) ? d[id] : 3;
+    }
+    v = parseInt(v, 10);
+    if(!isFinite(v) || v < 0) return 0;
+    return v > STUDIO_LIMIT_MAX ? STUDIO_LIMIT_MAX : v;
+  }
+  /* 취소·테스트 건은 오늘 사용량에서 뺀다 */
+  function studioIsTestOrCancelled(t){
+    if(!t) return false;
+    if(t.cancelled === true) return true;
+    var st = String(t.status || "");
+    if(st === "취소" || st === "취소됨") return true;
+    var title = String(t.title || "").replace(/^[\s\[\(（【]+/, "").toLowerCase();
+    return title.indexOf("테스트") === 0 || title.indexOf("test") === 0;
+  }
+  function studioUsed(type, id){
+    var src = state.studioTasks || {};
+    var today = studioToday();
+    var n = 0;
+    for(var k in src){
+      if(!Object.prototype.hasOwnProperty.call(src, k)) continue;
+      var t = src[k];
+      if(!t || typeof t !== "object") continue;
+      if((t.type || "이미지") !== type) continue;
+      if((t.assignee || "selly") !== id) continue;
+      if(studioDayKey(t.createdAt || 0) !== today) continue;
+      if(studioIsTestOrCancelled(t)) continue;
+      n++;
+    }
+    return n;
+  }
+  function studioIsFull(type, id){ return studioUsed(type, id) >= studioLimitFor(type, id); }
+  function studioAllFull(type){
+    var ids = studioAssigneesFor(type);
+    for(var i=0;i<ids.length;i++){ if(!studioIsFull(type, ids[i])) return false; }
+    return true;
+  }
+  function studioFirstAvailable(type){
+    var ids = studioAssigneesFor(type);
+    for(var i=0;i<ids.length;i++){ if(!studioIsFull(type, ids[i])) return ids[i]; }
+    return ids[0] || "selly";
+  }
+  function renderStudioQuota(){
+    var chipsEl = $("studioQuotaChips");
+    if(!chipsEl) return;
+    var ids = studioAssigneesFor(studioType);
+    var html = "", remain = 0;
+    for(var i=0;i<ids.length;i++){
+      var id = ids[i];
+      var used = studioUsed(studioType, id), lim = studioLimitFor(studioType, id);
+      var full = used >= lim;
+      if(!full) remain++;
+      html += '<span class="quota-chip' + (full ? " full" : "") + '">' + esc(studioAssigneeName(id)) +
+              ' <b>' + used + "/" + lim + '</b>' + (full ? " · 한도 도달" : "") + '</span>';
+    }
+    chipsEl.innerHTML = html;
+    var labelEl = $("studioQuotaLabel");
+    if(labelEl) labelEl.textContent = "오늘 사용 · " + studioType;
+    var noteEl = $("studioQuotaNote");
+    if(noteEl) noteEl.textContent = remain ? ("남은 담당 " + remain + "명") : "한도 도달";
+  }
+  function renderStudioAssignees(){
+    var sel = $("studioAssignee");
+    if(!sel) return;
+    if(document.activeElement === sel) return; /* 선택 중에는 그대로 둔다 */
+    var ids = studioAssigneesFor(studioType);
+    var prev = sel.value;
+    var html = "";
+    for(var i=0;i<ids.length;i++){
+      var id = ids[i];
+      var used = studioUsed(studioType, id), lim = studioLimitFor(studioType, id);
+      var full = used >= lim;
+      html += '<option value="' + id + '"' + (full ? " disabled" : "") + '>담당 · ' + esc(studioAssigneeName(id)) +
+              " (" + used + "/" + lim + ")" + (full ? " (오늘 한도 도달)" : "") + '</option>';
+    }
+    sel.innerHTML = html;
+    var keep = (ids.indexOf(prev) !== -1 && !studioIsFull(studioType, prev)) ? prev : studioFirstAvailable(studioType);
+    sel.value = keep;
+  }
+  function renderStudioLimitBanner(){
+    var el = $("studioLimitAll");
+    if(!el) return;
+    if(studioAllFull(studioType)){
+      el.textContent = "오늘 " + studioType + " 작업 한도를 모두 썼어요. 내일 자정에 초기화돼요.";
+      el.classList.add("show");
+    } else {
+      el.textContent = "";
+      el.classList.remove("show");
+    }
+  }
+  function studioRefreshLimitUi(){
+    renderStudioAssignees();
+    renderStudioQuota();
+    renderStudioLimitBanner();
+  }
+  function renderStudioLimits(force){
+    var box = $("limitsFields");
+    if(!box) return;
+    var det = $("studioLimits");
+    /* 입력 중인 값을 지우지 않도록, 펌쳐진 설정창은 열려 있는 동안 다시 그리지 않는다 */
+    if(!force && det && det.open && box.getAttribute("data-built") === "1") return;
+    var html = "";
+    for(var t=0;t<STUDIO_TYPES.length;t++){
+      var type = STUDIO_TYPES[t];
+      var ids = studioAssigneesFor(type);
+      var rows = "";
+      for(var i=0;i<ids.length;i++){
+        var id = ids[i];
+        rows += '<label class="limits-field"><span>' + esc(studioAssigneeName(id)) + '</span>' +
+                '<input type="number" min="0" max="' + STUDIO_LIMIT_MAX + '" step="1" inputmode="numeric"' +
+                ' data-limit-type="' + esc(type) + '" data-limit-id="' + esc(id) + '" value="' + studioLimitFor(type, id) + '" /></label>';
+      }
+      html += '<div class="limits-group"><div class="limits-group-title">' + STUDIO_TYPE_META[type].icon + " " + esc(type) +
+              ' 하루 한도</div><div class="limits-row">' + rows + '</div></div>';
+    }
+    box.innerHTML = html;
+    box.setAttribute("data-built", "1");
+  }
+  function saveStudioLimits(){
+    var box = $("limitsFields");
+    if(!box) return;
+    var inputs = box.querySelectorAll("input[data-limit-type]");
+    var out = {};
+    for(var i=0;i<inputs.length;i++){
+      var type = inputs[i].getAttribute("data-limit-type");
+      var id = inputs[i].getAttribute("data-limit-id");
+      var raw = String(inputs[i].value == null ? "" : inputs[i].value).trim();
+      var v = parseInt(raw, 10);
+      if(raw === "" || !isFinite(v) || v < 0){
+        toast("한도는 0 이상 숫자로 적어 주세요");
+        inputs[i].focus();
+        return;
+      }
+      if(v > STUDIO_LIMIT_MAX) v = STUDIO_LIMIT_MAX;
+      inputs[i].value = v;
+      if(!out[type]) out[type] = {};
+      out[type][id] = v;
+    }
+    var btn = $("limitsSaveBtn");
+    if(btn && btn.disabled) return;
+    if(btn) btn.disabled = true;
+    studioSaveLimits(out).then(function(){
+      if(!state.studioLimits) state.studioLimits = {};
+      for(var tp in out){
+        if(!Object.prototype.hasOwnProperty.call(out, tp)) continue;
+        if(!state.studioLimits[tp]) state.studioLimits[tp] = {};
+        for(var aid in out[tp]){
+          if(Object.prototype.hasOwnProperty.call(out[tp], aid)) state.studioLimits[tp][aid] = out[tp][aid];
+        }
+      }
+      if(btn) btn.disabled = false;
+      renderStudioLimits(true);
+      studioRefreshLimitUi();
+      toast("하루 한도를 저장했어요");
+    }).catch(function(err){
+      console.error(err);
+      if(btn) btn.disabled = false;
+      toast("한도를 저장하지 못했어요");
+    });
   }
   function getStudioTasks(){
     var src = state.studioTasks || {};
@@ -1254,6 +1493,8 @@
         ? "릴스 대본·장면 구성·자막을 적어 주세요. (예: 0~3초 산책 준비, 4~8초 조끼 착용 컷, 9~15초 공원 산책 …)"
         : "요청 내용·프롬프트를 적어 주세요. (예: 황토 조끼 착용컷 중심 카드뉴스 5장, 밝고 따뜻한 톤 …)";
     }
+    /* 유형을 바꾸면 담당 AI 선택지도 바로 바뀐다 — 없거나 한도 도달이면 여유 있는 담당자로 */
+    studioRefreshLimitUi();
   }
   function openStudioEditor(key, open){
     studioEditOpen[key] = !!open;
@@ -1285,6 +1526,8 @@
         sumEl.textContent = "전체 " + items.length + "건 · 요청 " + waiting + " · 진행 " + active;
       }
     }
+    studioRefreshLimitUi();
+    renderStudioLimits();
     if(!items.length){
       var exHtml = STUDIO_EXAMPLES.map(function(ex, i){
         return '<button type="button" class="studio-example" data-example="' + i + '">' +
@@ -1303,7 +1546,7 @@
           setStudioType(ex.type);
           $("studioTitle").value = ex.title;
           $("studioBrief").value = ex.brief;
-          $("studioAssignee").value = ex.assignee;
+          if(studioAssigneesFor(ex.type).indexOf(ex.assignee) !== -1 && !studioIsFull(ex.type, ex.assignee)) $("studioAssignee").value = ex.assignee;
           if($("studioForm") && $("studioForm").scrollIntoView){ $("studioForm").scrollIntoView({ behavior: "smooth", block: "nearest" }); }
           $("studioTitle").focus();
         });
@@ -1419,6 +1662,26 @@
   function addStudioTask(){
     var titleEl = $("studioTitle"), briefEl = $("studioBrief"), assignEl = $("studioAssignee");
     if(!titleEl || !briefEl) return;
+    var assignee = (assignEl && assignEl.value) || studioFirstAvailable(studioType);
+    var allowed = studioAssigneesFor(studioType);
+    /* 오늘 한도 확인 — 오늘 한도를 다 쓴 AI는 등록하지 않고 다른 AI를 권한다 */
+    if(studioAllFull(studioType)){
+      studioRefreshLimitUi();
+      toast("오늘 한도를 모두 썼어요. 내일 자정에 초기화돼요.");
+      return;
+    }
+    if(allowed.indexOf(assignee) === -1){
+      studioRefreshLimitUi();
+      toast(studioType + " 작업은 " + allowed.map(studioAssigneeName).join("·") + "만 맡을 수 있어요");
+      return;
+    }
+    var used = studioUsed(studioType, assignee), limit = studioLimitFor(studioType, assignee);
+    if(used >= limit){
+      studioRefreshLimitUi();
+      toast(studioAssigneeName(assignee) + "는 오늘 한도(" + limit + "건)를 다 썼어요. 다른 AI를 골라 주세요.");
+      if(assignEl) assignEl.focus();
+      return;
+    }
     var title = String(titleEl.value || "").trim();
     var brief = String(briefEl.value || "").trim();
     if(!title){ toast("작업 제목을 적어 주세요"); titleEl.focus(); return; }
@@ -1430,7 +1693,7 @@
       type: studioType,
       title: title,
       brief: brief,
-      assignee: (assignEl && assignEl.value) || "selly",
+      assignee: assignee,
       status: "요청됨",
       resultUrl: "",
       resultNote: "",
@@ -1442,28 +1705,33 @@
       briefEl.value = "";
       if(btn) btn.disabled = false;
       toast("작업을 등록했어요 · 채팅방에 알림을 남겼어요");
+      studioRefreshLimitUi();
       studioRefresh();
     }).catch(function(err){
       console.error(err);
       if(btn) btn.disabled = false;
-      toast("작업을 등록하지 못했어요. 연결을 확인해 주세요.");
+      if(err && err.code === "limit_reached"){
+        studioRefreshLimitUi();
+        toast(studioAssigneeName(rec.assignee) + "는 오늘 한도를 다 썼어요. 다른 AI를 골라 주세요.");
+        studioRefresh();
+      } else {
+        toast("작업을 등록하지 못했어요. 연결을 확인해 주세요.");
+      }
     });
   }
   (function wireStudio(){
-    var assignEl = $("studioAssignee");
-    if(assignEl){
-      assignEl.innerHTML = STUDIO_ASSIGNEES.map(function(a){
-        return '<option value="' + a.id + '">담당 · ' + esc(a.name) + '</option>';
-      }).join("");
-      assignEl.value = "selly";
-    }
     var form = $("studioForm");
     if(form) form.addEventListener("submit", function(e){ e.preventDefault(); addStudioTask(); });
     var tp = document.querySelectorAll("#studioTypePick .type-pick");
     for(var i=0;i<tp.length;i++){
       tp[i].addEventListener("click", function(){ setStudioType(this.getAttribute("data-stype")); });
     }
+    var saveBtn = $("limitsSaveBtn");
+    if(saveBtn) saveBtn.addEventListener("click", function(){ saveStudioLimits(); });
+    var det = $("studioLimits");
+    if(det) det.addEventListener("toggle", function(){ if(det.open) renderStudioLimits(true); });
     setStudioType("이미지");
+    renderStudioLimits(true);
     renderStudio();
   })();
 
