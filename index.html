@@ -1556,7 +1556,11 @@
     if(hint) hint.textContent = (text.split("\n").length - 1) + "건 · 길게 눌러 복사";
     sheet.hidden = false;
     setTimeout(function(){
-      try{ ta.focus(); ta.select(); }catch(e){}
+      try{
+        ta.focus();
+        ta.setSelectionRange(0, ta.value.length);
+        ta.scrollTop = 0;
+      }catch(e){}
     }, 30);
   }
   function closeCopySheet(){
