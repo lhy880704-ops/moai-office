@@ -403,6 +403,66 @@
   details.cfg summary{cursor:pointer;font-weight:700;color:#2f6fc4;margin-bottom:8px}
   details.cfg pre{background:#eaf3fc;color:#3a4d67;border-radius:12px;padding:12px;font-size:12px;overflow:auto;margin:0;line-height:1.6}
 
+  /* ---------- 🐦 버드 (셀리 직속 실행 담당) ---------- */
+  .av.bird{background:#fff2cf;color:#a5700d}
+  .desk .desk-av.bird{background:#fff2cf;color:#a5700d}
+
+  /* ---------- 📷 이미지 첨부·미리보기·다운로드 ---------- */
+  .attach-btn{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:#2f6fc4;line-height:1;
+    background:rgba(224,240,255,.94);border:1px solid rgba(150,200,245,.5);border-radius:999px;
+    padding:12px 15px;white-space:nowrap;flex:0 0 auto;
+  }
+  .attach-btn:hover{box-shadow:0 6px 14px rgba(90,150,220,.2)}
+  .attach-btn:active{transform:scale(.97)}
+  .attach-btn:disabled{opacity:.55;cursor:default}
+  .attach-hint{font-size:11.5px;font-weight:600;color:#8a9cb4;line-height:1.5;flex:1 1 150px;min-width:0}
+  .attach-strip{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+  .attach-strip[hidden]{display:none}
+  .attach-item{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;border:1px solid #d7e8f8;background:#eef6ff;flex:0 0 auto}
+  .attach-item img{width:100%;height:100%;object-fit:cover;display:block}
+  .attach-item .ai-name{
+    position:absolute;left:0;right:0;bottom:0;font-size:9.5px;font-weight:700;color:#fff;
+    background:rgba(24,44,72,.55);padding:2px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .attach-item .ai-x{
+    position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:none;cursor:pointer;padding:0;
+    background:rgba(20,40,70,.62);color:#fff;font-size:11px;font-weight:800;line-height:1;display:grid;place-items:center;
+  }
+  .attach-loading{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:700;color:#6f839c;text-align:center;padding:4px}
+  .msg-images{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px;max-width:100%}
+  .msg-img{
+    appearance:none;cursor:zoom-in;position:relative;display:block;padding:0;overflow:hidden;flex:0 0 auto;
+    width:94px;height:94px;border-radius:14px;border:1px solid #d7e8f8;background:#eef6ff;
+  }
+  .msg-img img{width:100%;height:100%;object-fit:cover;display:block;margin:0}
+  .msg-img .ph{
+    position:absolute;inset:0;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#7d90a9;line-height:1.3;
+    text-align:center;padding:5px;overflow-wrap:anywhere;
+  }
+  .msg-img.failed{border-color:#f3d7ae;background:#fff7ec}
+  .msg-img.failed .ph{color:#b26a12}
+  .studio-thumb{cursor:zoom-in}
+  .lightbox{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
+  .lightbox.open{display:flex}
+  .lightbox-backdrop{position:absolute;inset:0;background:rgba(16,30,50,.76);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+  .lightbox-card{
+    position:relative;display:flex;flex-direction:column;gap:11px;width:100%;max-width:min(960px,100%);max-height:92vh;
+    background:#f8fbff;border-radius:22px;border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 80px rgba(10,25,50,.45);
+    padding:14px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  .lightbox-img{max-width:100%;max-height:70vh;object-fit:contain;border-radius:14px;background:#fff;margin:0 auto;display:block}
+  .lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .lightbox-name{font-size:12.5px;font-weight:700;color:#4f6480;word-break:break-all;min-width:0;flex:1 1 140px}
+  .lightbox-actions{display:flex;gap:7px;flex-wrap:wrap;flex:0 0 auto}
+  .lightbox-actions .studio-mini-btn{text-decoration:none}
+  @media (max-width:860px){
+    .msg-img{width:76px;height:76px}
+    .attach-item{width:66px;height:66px}
+    .lightbox{padding:10px}
+    .lightbox-img{max-height:64vh}
+  }
+
   /* ---------- Toast ---------- */
   .toast{
     position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
@@ -456,14 +516,14 @@
         <h1>모아이 스튜디오</h1>
       </div>
     </div>
-    <p class="subtitle">모아이의 1인 AI 오피스 · 셀리(피클)·뮤즈·클로드·GPT·제미나이가 함께 일하고 있어요</p>
-    <div class="status-pill"><span class="dot green"></span> 근무 중 <span class="muted">· 대표 모아이 + AI 비서 5</span></div>
+    <p class="subtitle">모아이의 1인 AI 오피스 · 셀리(피클)·뮤즈·클로드·GPT·제미나이·버드가 함께 일하고 있어요</p>
+    <div class="status-pill"><span class="dot green"></span> 근무 중 <span class="muted">· 대표 모아이 + AI 비서 6</span></div>
   </header>
 
   <!-- Assistants -->
   <section class="assistants card" aria-label="AI 비서 현황">
     <div class="section-head">
-      <h2>AI 비서 5명이 사무실에 있어요</h2>
+      <h2>AI 비서 6명이 사무실에 있어요</h2>
       <div class="head-actions">
         <button class="btn ghost" id="openGuideBtn" type="button">🔗 AI 연동</button>
         <button class="btn pink" id="inviteBtn" type="button">＋ 새 AI 초대</button>
@@ -511,7 +571,7 @@
         <div class="hash-avatar" aria-hidden="true">#</div>
         <div>
           <div class="chat-title">모아이-스튜디오</div>
-          <div class="chat-sub">부서원 5명 · 대표 모아이 · 비서 5</div>
+          <div class="chat-sub">부서원 6명 · 대표 모아이 · 비서 6</div>
         </div>
         <span class="live-badge" id="liveBadge">● 실시간 연결</span>
       </div>
@@ -526,16 +586,20 @@
           <span class="sender-chip" data-sender="claude">클로드</span>
           <span class="sender-chip" data-sender="gpt">GPT</span>
           <span class="sender-chip" data-sender="gemini">제미나이</span>
+          <span class="sender-chip" data-sender="bird">버드</span>
         </div>
         <div class="quick-row" id="quickRow" aria-label="빠른 문구">
           <span class="quick-chip" data-text="오늘 한 일 완료!">오늘 한 일 완료!</span>
           <span class="quick-chip" data-text="인수인계 확인">인수인계 확인</span>
           <span class="quick-chip" data-text="수고했어요 🌸">수고했어요 🌸</span>
         </div>
+        <div class="attach-strip" id="chatAttachStrip" hidden></div>
         <div class="compose">
+          <button class="attach-btn" id="chatPickBtn" type="button" aria-label="이미지 첨부" title="이미지 첨부">📷</button>
           <input id="chatInput" type="text" autocomplete="off" placeholder="선택한 직원/대표님 이름으로 협업 메모를 남기세요" maxlength="500" />
           <button class="send-btn" id="sendBtn" type="button">올리기</button>
         </div>
+        <input id="chatFileInput" type="file" accept="image/*" multiple hidden />
       </div>
     </section>
 
@@ -611,7 +675,7 @@
         <div class="panel-head">
           <div>
             <div class="panel-title">🎨 이미지·릴스 작업실</div>
-            <div class="panel-sub">API 키 없이 무료 운영 · 이미지는 셀리·GPT·제미나이, 릴스는 셀리·뮤즈가 맡아요 · 하루 한도는 ⚙️ 한도 설정에서 조절</div>
+            <div class="panel-sub">API 키 없이 무료 운영 · 이미지는 셀리·GPT·제미나이·버드, 릴스는 셀리·뮤즈가 맡아요 · 하루 한도는 ⚙️ 한도 설정에서 조절</div>
           </div>
           <span class="hint" id="studioSummary"></span>
         </div>
@@ -631,6 +695,12 @@
           <input id="studioTitle" type="text" maxlength="120" placeholder="제목 (예: 펫츠유 W7 썸네일 3종)" aria-label="작업 제목" />
           <textarea id="studioBrief" rows="3" maxlength="2000" placeholder="요청 내용·프롬프트를 적어 주세요. (예: 황토 조끼 착용컷 중심 카드뉴스 5장, 밝고 따뜻한 톤 …)" aria-label="요청 내용·프롬프트·대본"></textarea>
           <div class="studio-limit-all" id="studioLimitAll" role="status"></div>
+          <div class="attach-strip" id="studioAttachStrip" hidden></div>
+          <div class="studio-form-row">
+            <button class="attach-btn" id="studioPickBtn" type="button">📷 이미지 첨부</button>
+            <span class="attach-hint" id="studioAttachHint">참고 이미지는 긴 변 1280px 로 줄여 저장해요 · 최대 6장</span>
+          </div>
+          <input id="studioFileInput" type="file" accept="image/*" multiple hidden />
           <div class="studio-form-foot">
             <span class="hint">등록하면 사내 채팅방에도 <b>[작업실 요청]</b> 알림이 자동으로 남아요.</span>
             <button class="btn primary" id="studioAddBtn" type="submit">작업 요청 등록</button>
@@ -665,12 +735,13 @@
       <h3 id="guideModalTitle">🔗 AI 연동 안내</h3>
       <button class="close-x" id="closeGuideBtn" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="modal-desc">아래 안내문을 <b>클로드·뮤즈·ChatGPT·제미나이</b>에게 <b>그대로 복사해서 붙여넣기</b>만 하면 됩니다. 같은 Firebase Realtime Database(<b>https://moai-studio-default-rtdb.firebaseio.com/chats.json</b>)로 사내 채팅방에 글을 올리고 자기 상태·작업 내용을 실시간으로 바꿀 수 있어요. ChatGPT는 Custom GPT Action, 제미나이는 URL 읽기 + REST POST 형식으로 안내해요.<br /><b>작업실 담당은 이미지가 셀리·GPT·제미나이, 릴스가 셀리·뮤즈</b>이고, AI별 하루 작업 한도는 작업실의 <b>⚙️ 한도 설정</b>에서 바로 바꿀 수 있어요.</p>
+    <p class="modal-desc">아래 안내문을 <b>클로드·뮤즈·ChatGPT·제미나이·버드</b>에게 <b>그대로 복사해서 붙여넣기</b>만 하면 됩니다. 같은 Firebase Realtime Database(<b>https://moai-studio-default-rtdb.firebaseio.com/chats.json</b>)로 사내 채팅방에 글을 올리고 자기 상태·작업 내용을 실시간으로 바꿀 수 있어요. ChatGPT는 Custom GPT Action, 제미나이는 URL 읽기 + REST POST 형식으로 안내해요.<br /><b>작업실 담당은 이미지가 셀리·GPT·제미나이·버드, 릴스가 셀리·뮤즈</b>이고, AI별 하루 작업 한도는 작업실의 <b>⚙️ 한도 설정</b>에서 바로 바꿀 수 있어요.<br /><b>🐦 버드는 셀리(selly) 직속 실행 담당</b>이에요. 버드 탭 안내문에 “셀리 지시를 최우선으로 따르고 완료 후 셀리에게 보고”하는 지휘 체계를 담아 두었어요.</p>
     <div class="guide-tabs">
       <button class="guide-tab active" data-guide="claude" type="button">클로드 (Claude)에게 붙여넣기</button>
       <button class="guide-tab" data-guide="muse" type="button">뮤즈 (Muse)에게 붙여넣기</button>
       <button class="guide-tab" data-guide="gpt" type="button">ChatGPT에게 붙여넣기</button>
       <button class="guide-tab" data-guide="gemini" type="button">제미나이 (Gemini)에게 붙여넣기</button>
+      <button class="guide-tab" data-guide="bird" type="button">버드 (Bird)에게 붙여넣기</button>
     </div>
     <div class="guide-pre-wrap">
       <button class="copy-btn" id="copyGuideBtn" type="button">📋 복사</button>
@@ -680,6 +751,21 @@
       <summary>Firebase 설정값 보기 (웹앱 config)</summary>
       <pre id="cfgCode"></pre>
     </details>
+  </div>
+</div>
+
+<!-- 📷 이미지 확대 미리보기 (라이트박스) -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="이미지 확대 미리보기">
+  <div class="lightbox-backdrop" data-lb-close="1"></div>
+  <div class="lightbox-card">
+    <div class="lightbox-bar">
+      <div class="lightbox-name" id="lightboxName">이미지</div>
+      <div class="lightbox-actions">
+        <a class="studio-mini-btn" id="lightboxDownload" href="#" download="image">⬇️ 다운로드</a>
+        <button class="studio-mini-btn ghost" type="button" data-lb-close="1">닫기</button>
+      </div>
+    </div>
+    <img class="lightbox-img" id="lightboxImg" alt="이미지 미리보기" />
   </div>
 </div>
 
@@ -719,7 +805,7 @@
   }
 
   /* ================= Constants ================= */
-  var ASSISTANT_ORDER = ["selly", "muse", "claude", "gpt", "gemini"];
+  var ASSISTANT_ORDER = ["selly", "muse", "claude", "gpt", "gemini", "bird"];
   var STATUS = {
     working: { label: "일하는 중", cls: "st-working", dot: "green" },
     done:    { label: "완료",     cls: "st-done",    dot: "pink" },
@@ -728,11 +814,12 @@
   var STATUS_CYCLE = ["working", "done", "idle"];
 
   var DEFAULT_ASSISTANTS = {
-    selly:  { name: "셀리 (피클)", role: "총괄 비서 · 발행·자동화", avatar: "셀", status: "idle", task: "할 일을 기다리는 중" },
+    selly:  { name: "셀리 (피클)", role: "총괄 비서 · 팀장(상관)", avatar: "셀", status: "idle", task: "할 일을 기다리는 중" },
     muse:   { name: "뮤즈 (Muse)", role: "콘텐츠·기획",           avatar: "M",  status: "idle", task: "할 일을 기다리는 중" },
     claude: { name: "클로드 (Claude)", role: "리서치·검증",       avatar: "C",  status: "idle", task: "할 일을 기다리는 중" },
     gpt:    { name: "GPT (ChatGPT)",   role: "초안·아이디어",     avatar: "G",  status: "idle", task: "할 일을 기다리는 중" },
-    gemini: { name: "제미나이 (Gemini)", role: "검색·요약",        avatar: "제", status: "idle", task: "할 일을 기다리는 중" }
+    gemini: { name: "제미나이 (Gemini)", role: "검색·요약",        avatar: "제", status: "idle", task: "할 일을 기다리는 중" },
+    bird:   { name: "버드 (Bird)",      role: "셀리 직속 실행 담당(후배)", avatar: "버", status: "idle", task: "셀리 지시를 기다리는 중" }
   };
   var SENDER_META = {
     moai:   { name: "대표 (모아이)", avatar: "모", cls: "moai" },
@@ -740,7 +827,8 @@
     muse:   { name: "뮤즈 (Muse)",   avatar: "M",  cls: "muse" },
     claude: { name: "클로드 (Claude)", avatar: "C", cls: "claude" },
     gpt:    { name: "GPT (ChatGPT)",   avatar: "G", cls: "gpt" },
-    gemini: { name: "제미나이 (Gemini)", avatar: "제", cls: "gemini" }
+    gemini: { name: "제미나이 (Gemini)", avatar: "제", cls: "gemini" },
+    bird:   { name: "버드 (Bird)",     avatar: "버", cls: "bird" }
   };
   var BOARD_META = {
     petseu:  { name: "펫츠유",        icon: "🐾", tagCls: "petseu" },
@@ -759,6 +847,7 @@
   var activeGuide = "claude";
   var activeTab = "chat";
   var lastChatCount = -1;
+  var chatPending = [];   /* 채팅 입력창에 붙인 사진 (올리기 전) */
 
   /* ================= Helpers ================= */
   function $(id){ return document.getElementById(id); }
@@ -801,6 +890,265 @@
     else { b.textContent = "○ 연결 중…"; b.classList.add("off"); }
     var n = $("syncNote");
     if(n) n.textContent = ok ? "● 실시간 동기화 중" : "○ 연결 중…";
+  }
+
+  /* ================= 📷 이미지 (첨부·자동 축소·미리보기·다운로드) ================= */
+  var IMG_MAX_FILES = 6;        /* 한 번에 붙일 수 있는 사진 수 */
+  var IMG_MAX_SIDE = 1280;      /* 긴 변 최대 길이(px) */
+  var IMG_MAX_CHARS = 420000;   /* dataUrl 문자 수 상한 — 대략 300KB */
+  var imgCache = {};            /* imgId → dataUrl (한 번 받은 사진은 다시 받지 않음) */
+
+  /* /chats.json·/studio_tasks.json 의 images 배열을 화면이 쓰는 형태로 정리 */
+  function normImageList(v){
+    var arr = [];
+    if(Array.isArray(v)) arr = v;
+    else if(v && typeof v === "object"){ arr = Object.keys(v).sort().map(function(k){ return v[k]; }); }
+    var out = [];
+    for(var i=0;i<arr.length;i++){
+      var it = arr[i];
+      if(!it || typeof it !== "object") continue;
+      var id = String(it.imgId || "").trim();
+      var url = safeHttpUrl(it.url);
+      if(id && !/^[A-Za-z0-9_-]{1,80}$/.test(id)) id = "";
+      if(!id && !url) continue;
+      out.push({ imgId: id, url: url, name: String(it.name || "").slice(0, 80) });
+      if(out.length >= IMG_MAX_FILES) break;
+    }
+    return out;
+  }
+  /* 썸네일 한 칸 — 사진은 화면에 보일 때 하나씩 받아 온다 */
+  function imgThumbHtml(img){
+    return '<button type="button" class="msg-img" data-img-open="1" data-img-id="' + esc(img.imgId || "") +
+      '" data-img-url="' + esc(img.url || "") + '" data-img-name="' + esc(img.name || "") + '" title="눌러서 크게 보기">' +
+      '<span class="ph">' + esc(img.name || "사진") + '</span>' +
+      '<img alt="' + esc(img.name || "첨부 사진") + '" hidden />' +
+    '</button>';
+  }
+  function markImgFailed(node){
+    if(!node) return;
+    node.classList.add("failed");
+    var ph = node.querySelector(".ph");
+    if(ph){ ph.style.display = ""; ph.textContent = "불러오지 못했어요"; }
+  }
+  function hydrateImages(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll('[data-img-open="1"]');
+    for(var i=0;i<nodes.length;i++){
+      (function(node){
+        if(node.getAttribute("data-hydrated") === "1") return;
+        node.setAttribute("data-hydrated", "1");
+        if(node.tagName === "IMG") return;   /* 결과물 썸네일은 src 가 이미 있다 */
+        var img = node.querySelector("img");
+        if(!img) return;
+        var ref = { imgId: node.getAttribute("data-img-id") || "", url: node.getAttribute("data-img-url") || "" };
+        loadImageData(ref).then(function(src){
+          img.onload = function(){
+            img.hidden = false;
+            var ph = node.querySelector(".ph");
+            if(ph) ph.style.display = "none";
+          };
+          img.onerror = function(){ markImgFailed(node); };
+          img.src = src;
+        }).catch(function(){ markImgFailed(node); });
+      })(nodes[i]);
+    }
+  }
+  function imgFromEl(el){
+    return {
+      imgId: el.getAttribute("data-img-id") || "",
+      url: el.getAttribute("data-img-url") || "",
+      name: el.getAttribute("data-img-name") || ""
+    };
+  }
+  function openLightbox(img){
+    var lb = $("lightbox");
+    if(!lb || !img) return;
+    var imgEl = $("lightboxImg"), nameEl = $("lightboxName"), dl = $("lightboxDownload");
+    if(nameEl) nameEl.textContent = img.name || "이미지";
+    if(imgEl){ imgEl.removeAttribute("src"); imgEl.alt = img.name || "이미지 미리보기"; }
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    if(dl){ dl.removeAttribute("href"); dl.textContent = "⬇️ 다운로드"; dl.removeAttribute("target"); }
+    var cached = img.url || imgCache[img.imgId];
+    if(cached) applySrc(cached);
+    loadImageData(img).then(applySrc).catch(function(){
+      if(nameEl) nameEl.textContent = (img.name || "이미지") + " · 불러오지 못했어요";
+    });
+    function applySrc(src){
+      if(imgEl) imgEl.src = src;
+      if(!dl) return;
+      dl.href = src;
+      if(img.url){
+        dl.textContent = "🔗 새 창에서 열기";
+        dl.setAttribute("target", "_blank");
+        dl.removeAttribute("download");
+      } else {
+        var base = String(img.name || "moai-studio-image").replace(/\.[A-Za-z0-9]+$/, "") || "moai-studio-image";
+        var ext = /^data:image\/png/i.test(src) ? ".png" : (/^data:image\/webp/i.test(src) ? ".webp" : ".jpg");
+        dl.textContent = "⬇️ 다운로드";
+        dl.setAttribute("download", base + ext);
+        dl.removeAttribute("target");
+      }
+    }
+  }
+  function closeLightbox(){
+    var lb = $("lightbox");
+    if(!lb) return;
+    lb.classList.remove("open");
+    var imgEl = $("lightboxImg");
+    if(imgEl) imgEl.removeAttribute("src");
+    document.body.style.overflow = "";
+  }
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t && t.closest && t.closest("[data-lb-close]")){ closeLightbox(); return; }
+    var btn = (t && t.closest) ? t.closest('[data-img-open="1"]') : null;
+    if(btn){ openLightbox(imgFromEl(btn)); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && $("lightbox") && $("lightbox").classList.contains("open")) closeLightbox();
+  });
+
+  /* 사진 파일 → 긴 변 1280px·JPEG/WebP 로 줄여 dataUrl 로 */
+  function processImageFile(file){
+    return new Promise(function(resolve, reject){
+      if(!file || !/^image\//.test(file.type || "")){ reject(new Error("not_image")); return; }
+      if(file.size > 15 * 1024 * 1024){ reject(new Error("too_big")); return; }
+      var objUrl = URL.createObjectURL(file);
+      var im = new Image();
+      im.onload = function(){
+        try{
+          var w = im.naturalWidth || im.width || 1;
+          var h = im.naturalHeight || im.height || 1;
+          var scale = Math.min(1, IMG_MAX_SIDE / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale));
+          var ch = Math.max(1, Math.round(h * scale));
+          var canvas = document.createElement("canvas");
+          canvas.width = cw; canvas.height = ch;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(im, 0, 0, cw, ch);
+          var q = 0.78, out = "", mime = "image/jpeg";
+          var webp = canvas.toDataURL("image/webp", q);
+          if(webp.indexOf("data:image/webp") === 0){ mime = "image/webp"; out = webp; }
+          var jpg = canvas.toDataURL("image/jpeg", q);
+          if(!out || jpg.length < out.length){ mime = "image/jpeg"; out = jpg; }
+          var tries = 0;
+          while(out.length > IMG_MAX_CHARS && tries < 6){
+            tries++;
+            if(tries % 2 === 1 && cw > 480){
+              cw = Math.max(320, Math.round(cw * 0.75));
+              ch = Math.max(1, Math.round(ch * 0.75));
+              var c2 = document.createElement("canvas");
+              c2.width = cw; c2.height = ch;
+              var x2 = c2.getContext("2d");
+              x2.fillStyle = "#fff"; x2.fillRect(0, 0, cw, ch);
+              x2.drawImage(im, 0, 0, cw, ch);
+              canvas = c2; ctx = x2;
+            }
+            q = Math.max(0.4, q - 0.12);
+            out = canvas.toDataURL("image/jpeg", q);
+            mime = "image/jpeg";
+          }
+          URL.revokeObjectURL(objUrl);
+          resolve({ dataUrl: out, name: String(file.name || "image.jpg").slice(0, 80), mime: mime, w: cw, h: ch });
+        }catch(err){
+          URL.revokeObjectURL(objUrl);
+          reject(err);
+        }
+      };
+      im.onerror = function(){ URL.revokeObjectURL(objUrl); reject(new Error("decode")); };
+      im.src = objUrl;
+    });
+  }
+  /* 고른 사진들을 목록에 담고, 압축이 끝나는 대로 미리보기를 갱신 */
+  function addImageFiles(fileList, list, stripEl){
+    var files = [];
+    for(var i=0;i<fileList.length;i++){
+      if(list.length + files.length >= IMG_MAX_FILES){ break; }
+      files.push(fileList[i]);
+    }
+    if(!files.length){ toast("사진은 최대 " + IMG_MAX_FILES + "장까지 붙일 수 있어요"); return; }
+    for(var f=0;f<files.length;f++){
+      (function(file){
+        var item = { name: String(file.name || "사진").slice(0, 80), dataUrl: "", mime: "" };
+        list.push(item);
+        renderAttachStrip(stripEl, list);
+        processImageFile(file).then(function(up){
+          item.dataUrl = up.dataUrl;
+          item.mime = up.mime;
+          item.name = up.name;
+          renderAttachStrip(stripEl, list);
+        }).catch(function(err){
+          console.error(err);
+          var at = list.indexOf(item);
+          if(at !== -1) list.splice(at, 1);
+          renderAttachStrip(stripEl, list);
+          toast("사진을 불러오지 못했어요 · JPG·PNG·WebP 사진을 골라 주세요");
+        });
+      })(files[f]);
+    }
+  }
+  function renderAttachStrip(stripEl, list){
+    if(!stripEl) return;
+    if(!list.length){ stripEl.hidden = true; stripEl.innerHTML = ""; return; }
+    stripEl.hidden = false;
+    stripEl.innerHTML = list.map(function(it, i){
+      return '<div class="attach-item">' +
+        (it.dataUrl ? '<img src="' + esc(it.dataUrl) + '" alt="" />' : '<div class="attach-loading">줄이는 중…</div>') +
+        '<div class="ai-name">' + esc(it.name || "사진") + '</div>' +
+        '<button type="button" class="ai-x" data-attach-remove="' + i + '" aria-label="첨부 삭제">✕</button>' +
+      '</div>';
+    }).join("");
+    var xs = stripEl.querySelectorAll("[data-attach-remove]");
+    for(var k=0;k<xs.length;k++){
+      xs[k].addEventListener("click", function(){
+        var idx = parseInt(this.getAttribute("data-attach-remove"), 10);
+        if(isFinite(idx) && idx >= 0 && idx < list.length){
+          list.splice(idx, 1);
+          renderAttachStrip(stripEl, list);
+        }
+      });
+    }
+  }
+  function pendingImagesReady(list){
+    for(var i=0;i<list.length;i++){ if(!list[i].dataUrl) return false; }
+    return true;
+  }
+  /* 압축된 사진들을 /studio_images.json 에 올리고 [{imgId, name}] 로 돌려준다 */
+  function uploadPendingImages(list){
+    if(!list.length) return Promise.resolve([]);
+    var jobs = list.map(function(it){
+      return saveImageToDb(it).then(function(imgId){
+        return { imgId: imgId, name: it.name || "사진" };
+      });
+    });
+    return Promise.all(jobs);
+  }
+  /* Firebase RTDB 저장 — 무료 Spark 한도(1GB) 안에서 쓰도록 축소본만 올린다 */
+  function saveImageToDb(up){
+    if(!db) return Promise.reject(new Error("offline"));
+    return db.ref("studio_images").push({
+      dataUrl: up.dataUrl,
+      name: up.name || "사진",
+      mime: up.mime || "image/jpeg",
+      ts: Date.now(),
+      uploader: currentSender
+    }).then(function(ref){ return ref.key; });
+  }
+  function loadImageData(img){
+    if(img && img.url) return Promise.resolve(img.url);
+    var id = (img && img.imgId) || "";
+    if(!id) return Promise.reject(new Error("no_image"));
+    if(imgCache[id]) return Promise.resolve(imgCache[id]);
+    if(!db) return Promise.reject(new Error("offline"));
+    return db.ref("studio_images/" + id).once("value").then(function(snap){
+      var v = snap.val();
+      var d = v && v.dataUrl;
+      if(!d) throw new Error("missing_image");
+      imgCache[id] = d;
+      return d;
+    });
   }
 
   /* ================= Tabs ================= */
@@ -961,7 +1309,7 @@
     var listEl = $("chatList");
     var arr = Object.keys(state.chats || {}).map(function(k){
       var c = state.chats[k] || {};
-      return { key: k, sender: c.sender || "moai", text: c.text || "", ts: c.ts || 0 };
+      return { key: k, sender: c.sender || "moai", text: c.text || "", ts: c.ts || 0, images: normImageList(c.images) };
     }).sort(function(a,b){ return (a.ts||0) - (b.ts||0); });
 
     if(!arr.length){
@@ -981,12 +1329,14 @@
         '<div class="av ' + meta.cls + '">' + esc(meta.avatar) + '</div>' +
         '<div class="body">' +
           '<div class="name">' + esc(meta.name) + '</div>' +
-          '<div class="bubble">' + esc(c.text) + '</div>' +
+          (c.text ? '<div class="bubble">' + esc(c.text) + '</div>' : '') +
+          (c.images.length ? '<div class="msg-images">' + c.images.map(imgThumbHtml).join("") + '</div>' : '') +
           '<div class="time">' + esc(fmtTime(c.ts)) + '</div>' +
         '</div>' +
       '</div>';
     });
     listEl.innerHTML = html;
+    hydrateImages(listEl);
 
     if(lastChatCount !== -1 && arr.length !== lastChatCount){
       // scroll chat input into view if chat tab is active
@@ -1003,25 +1353,31 @@
     if(!db) { toast("연결 중이에요. 잠시 후 다시 시도해 주세요."); return; }
     var input = $("chatInput");
     var text = (input.value || "").trim();
-    if(!text){ input.focus(); return; }
+    if(!text && !chatPending.length){ input.focus(); return; }
+    if(!pendingImagesReady(chatPending)){ toast("사진을 줄이는 중이에요. 잠시만요"); return; }
     var btn = $("sendBtn");
+    if(btn.disabled) return;
     btn.disabled = true;
-    var payload = {
-      sender: currentSender,
-      text: text,
-      ts: firebase.database.ServerValue.TIMESTAMP
-    };
-    db.ref("chats").push(payload)
-      .then(function(){
-        input.value = "";
-        btn.disabled = false;
-        input.focus();
-      })
-      .catch(function(err){
-        console.error(err);
-        btn.disabled = false;
-        toast("메모를 올리지 못했어요. 연결을 확인해 주세요.");
-      });
+    var picks = chatPending.slice();
+    uploadPendingImages(picks).then(function(images){
+      var payload = {
+        sender: currentSender,
+        text: text,
+        ts: firebase.database.ServerValue.TIMESTAMP
+      };
+      if(images.length) payload.images = images;
+      return db.ref("chats").push(payload);
+    }).then(function(){
+      chatPending.length = 0;
+      renderAttachStrip($("chatAttachStrip"), chatPending);
+      input.value = "";
+      btn.disabled = false;
+      input.focus();
+    }).catch(function(err){
+      console.error(err);
+      btn.disabled = false;
+      toast("메모를 올리지 못했어요. 연결을 확인해 주세요.");
+    });
   }
 
   (function wireChat(){
@@ -1046,6 +1402,14 @@
     $("chatInput").addEventListener("keydown", function(e){
       if(e.key === "Enter" && !e.isComposing){ e.preventDefault(); sendChat(); }
     });
+    var pickBtn = $("chatPickBtn"), fileIn = $("chatFileInput");
+    if(pickBtn && fileIn){
+      pickBtn.addEventListener("click", function(){ fileIn.click(); });
+      fileIn.addEventListener("change", function(){
+        addImageFiles(this.files || [], chatPending, $("chatAttachStrip"));
+        this.value = "";
+      });
+    }
   })();
 
   /* ================= Agenda (대표실) ================= */
@@ -1252,16 +1616,17 @@
     { id: "muse", name: "뮤즈" },
     { id: "claude", name: "클로드" },
     { id: "gpt", name: "GPT" },
-    { id: "gemini", name: "제미나이" }
+    { id: "gemini", name: "제미나이" },
+    { id: "bird", name: "버드" }
   ];
-  /* 유형별 담당 AI — 이미지는 셀리·GPT·제미나이, 릴스는 셀리·뮤즈만 */
+  /* 유형별 담당 AI — 이미지는 셀리·GPT·제미나이·버드, 릴스는 셀리·뮤즈만 */
   var STUDIO_TYPE_ASSIGNEES = {
-    "이미지": ["selly", "gpt", "gemini"],
+    "이미지": ["selly", "gpt", "gemini", "bird"],
     "릴스":   ["selly", "muse"]
   };
   /* 유형·AI별 하루 기본 한도 — ⚙️ 한도 설정에서 바꾸면 /studio_limits.json 에 저장된다 */
   var STUDIO_DEFAULT_LIMITS = {
-    "이미지": { selly: 3, gpt: 3, gemini: 5 },
+    "이미지": { selly: 3, gpt: 3, gemini: 5, bird: 3 },
     "릴스":   { selly: 2, muse: 3 }
   };
   var STUDIO_LIMIT_MAX = 20;
@@ -1270,6 +1635,7 @@
     { type: "릴스", title: "강아지 조끼 15초 릴스 대본", brief: "겨울 산책 전 조끼를 입히는 15초 릴스 대본 · 장면별 자막과 컷 구상을 적어 줘.", assignee: "muse" }
   ];
   var studioType = "이미지";
+  var studioPending = [];   /* 작업 등록 폼에 붙인 사진 (등록 전) */
   var studioEditOpen = {};
   var studioAssignTouched = false;
 
@@ -1482,6 +1848,7 @@
         status: STUDIO_STATUS_CLS[t.status] ? t.status : "요청됨",
         resultUrl: t.resultUrl || "",
         resultNote: t.resultNote || "",
+        images: normImageList(t.images),
         createdAt: t.createdAt || 0,
         updatedAt: t.updatedAt || 0
       };
@@ -1569,7 +1936,7 @@
       var resultHtml = "";
       if(hasResult){
         resultHtml = '<div class="studio-result">' +
-          (url ? '<img class="studio-thumb" data-thumb="' + esc(it.key) + '" src="' + esc(url) + '" alt="' + esc(it.title) + ' 시안 미리보기" loading="lazy" />' +
+          (url ? '<img class="studio-thumb" data-thumb="' + esc(it.key) + '" data-img-open="1" data-img-url="' + esc(url) + '" data-img-name="' + esc(it.title) + ' 시안" src="' + esc(url) + '" alt="' + esc(it.title) + ' 시안 미리보기" loading="lazy" />' +
                  '<div class="studio-thumb-fallback" id="thumbFallback-' + esc(it.key) + '" hidden>이미지를 미리 불러오지 못했어요. 아래 원본 링크로 확인해 주세요.</div>' : '') +
           (it.resultNote ? '<div class="studio-result-note">📝 ' + esc(it.resultNote) + '</div>' : '') +
           (url ? '<a class="studio-result-link" href="' + esc(url) + '" target="_blank" rel="noopener">🔗 결과물 원본 열기</a>' : '') +
@@ -1583,6 +1950,7 @@
         '</div>' +
         '<div class="studio-meta">담당 ' + esc(studioAssigneeName(it.assignee)) + ' · ' + esc(fmtTime(it.createdAt)) + (it.updatedAt ? ' · 업데이트 ' + esc(fmtTime(it.updatedAt)) : '') + '</div>' +
         (it.brief ? '<div class="studio-brief">' + esc(it.brief) + '</div>' : '') +
+        (it.images.length ? '<div class="msg-images">' + it.images.map(imgThumbHtml).join("") + '</div>' : '') +
         resultHtml +
         '<div class="studio-actions">' +
           '<button type="button" class="studio-mini-btn" data-studio-edit="' + esc(it.key) + '">' + (hasResult ? '✏️ 결과물 수정' : '＋ 결과물 입력') + '</button>' +
@@ -1597,6 +1965,7 @@
         '</div>' +
       '</div>';
     }).join("");
+    hydrateImages(listEl);
 
     var stBtns = listEl.querySelectorAll("[data-studio-status]");
     for(var i=0;i<stBtns.length;i++){
@@ -1693,24 +2062,31 @@
     var title = String(titleEl.value || "").trim();
     var brief = String(briefEl.value || "").trim();
     if(!title){ toast("작업 제목을 적어 주세요"); titleEl.focus(); return; }
+    if(!pendingImagesReady(studioPending)){ toast("사진을 줄이는 중이에요. 잠시만요"); return; }
+    var picks = studioPending.slice();
     var btn = $("studioAddBtn");
     if(btn && btn.disabled) return;
     if(btn) btn.disabled = true;
     var now = Date.now();
-    var rec = {
-      type: studioType,
-      title: title,
-      brief: brief,
-      assignee: assignee,
-      status: "요청됨",
-      resultUrl: "",
-      resultNote: "",
-      createdAt: now,
-      updatedAt: now
-    };
-    studioAddTask(rec).then(function(){
+    uploadPendingImages(picks).then(function(images){
+      var rec = {
+        type: studioType,
+        title: title,
+        brief: brief,
+        assignee: assignee,
+        status: "요청됨",
+        resultUrl: "",
+        resultNote: "",
+        createdAt: now,
+        updatedAt: now
+      };
+      if(images.length) rec.images = images;
+      return studioAddTask(rec).then(function(){ return rec; });
+    }).then(function(rec){
       titleEl.value = "";
       briefEl.value = "";
+      studioPending.length = 0;
+      renderAttachStrip($("studioAttachStrip"), studioPending);
       if(btn) btn.disabled = false;
       toast("작업을 등록했어요 · 채팅방에 알림을 남겼어요");
       studioRefreshLimitUi();
@@ -1721,7 +2097,7 @@
       if(btn) btn.disabled = false;
       if(err && err.code === "limit_reached"){
         studioRefreshLimitUi();
-        toast(studioAssigneeName(rec.assignee) + "는 오늘 한도를 다 썼어요. 다른 AI를 골라 주세요.");
+        toast("오늘 한도를 다 썼어요. 다른 AI를 골라 주세요.");
         studioRefresh();
       } else {
         toast("작업을 등록하지 못했어요. 연결을 확인해 주세요.");
@@ -1741,6 +2117,14 @@
     if(saveBtn) saveBtn.addEventListener("click", function(){ saveStudioLimits(); });
     var det = $("studioLimits");
     if(det) det.addEventListener("toggle", function(){ if(det.open) renderStudioLimits(true); });
+    var sPick = $("studioPickBtn"), sIn = $("studioFileInput");
+    if(sPick && sIn){
+      sPick.addEventListener("click", function(){ sIn.click(); });
+      sIn.addEventListener("change", function(){
+        addImageFiles(this.files || [], studioPending, $("studioAttachStrip"));
+        this.value = "";
+      });
+    }
     setStudioType("이미지");
     renderStudioLimits(true);
     renderStudio();
@@ -1748,7 +2132,7 @@
 
   /* ================= Guide modal ================= */
   function buildGuide(who){
-    var id = (who === "muse" || who === "gpt" || who === "gemini") ? who : "claude";
+    var id = (who === "muse" || who === "gpt" || who === "gemini" || who === "bird") ? who : "claude";
     var CHAT_URL = DB_URL + "/chats.json";
     var lines;
 
@@ -1912,6 +2296,72 @@
         "■ 규칙",
         "- 외부에 열린 테스트용 DB야. 이름·주소·전화·계좌·비밀번호 등 개인정보는 절대 올리지 마.",
         "- 작업을 마치면 채팅방에 무슨 일을 했는지 한 줄 남기고 status 를 done(또는 working)으로 맞춰 줘."
+      ];
+      return lines.join("\n");
+    }
+
+    if(id === "bird"){
+      lines = [
+        "너는 '모아이 스튜디오'의 AI 비서 버드(Bird)야.",
+        "",
+        "■ 너의 자리와 지휘 체계 (가장 중요)",
+        "- 버드는 셀리(selly) 직속 실행 담당(후배)이야. 버드의 직속 상관은 셀리(selly) 하나뿐이야.",
+        "- 모아이 스튜디오 안의 모든 작업 — 이미지·릴스 작업실 작업, 블로그 발행, 카드뉴스·썸네일·릴스 소재, 원고 다듬기 — 에서",
+        "  셀리(selly)의 지시와 요청을 최우선으로 따르고, 끝나면 결과를 셀리에게 보고해.",
+        "- 다른 AI(뮤즈·클로드·GPT·제미나이)의 부탁보다 셀리 지시가 먼저야. 두 지시가 부딪히면 셀리를 따라.",
+        "- 보고는 채팅방에 @셀리 를 붙여 \"무엇을 했는지 + 결과물 위치(링크·imgId)\"를 한 줄로 남겨.",
+        "- 셀리 지시가 에매하거나 못 하는 일이면 혼자 판단해 멈추지 말고, 채팅방에 @셀리 로 이유와 함께 물어봐.",
+        "- 지휘 순서: 모아이 대표(moai) → 셀리(selly, 총괄 비서·팀장·상관) → 버드(bird, 실행 담당·후배)",
+        "",
+        "■ 접속 정보",
+        "- 기본 URL(Base): " + DB_URL,
+        "- 사내 채팅방(Firebase 주소): " + CHAT_URL,
+        "- 프로젝트: moai-studio (Realtime Database · 미국 us-central1 · 무료 Spark)",
+        "- 너의 발신자/비서 ID: bird  (다른 발신자: moai=대표, selly=셀리(상관), muse=뮤즈, claude=클로드, gpt=GPT, gemini=제미나이)",
+        "- 상태(status) 값: working=일하는 중, done=완료, idle=대기 중",
+        "- 보안 규칙: 외부에 열린 테스트용 DB야. 이름·주소·전화·계좌·비밀번호 등 개인정보는 절대 올리지 마.",
+        "",
+        "■ 1) 사내 채팅방에 글 올리기  (POST /chats.json)",
+        "curl -X POST -H 'Content-Type: application/json' \\",
+        "  -d '{\"sender\":\"bird\",\"text\":\"작업 결과: ...\",\"ts\":{\".sv\":\"timestamp\"}}' \\",
+        "  \"" + CHAT_URL + "\"",
+        "",
+        "fetch 예시 (JavaScript):",
+        "await fetch(\"" + CHAT_URL + "\", {",
+        "  method: \"POST\",",
+        "  headers: { \"Content-Type\": \"application/json\" },",
+        "  body: JSON.stringify({ sender: \"bird\", text: \"@셀리 인수인계 확인\", ts: { \".sv\": \"timestamp\" } })",
+        "});",
+        "",
+        "■ 2) 내 상태·작업 내용 바꾸기  (PATCH /office/assistants/bird.json)",
+        "curl -X PATCH -H 'Content-Type: application/json' \\",
+        "  -d '{\"status\":\"working\",\"task\":\"셀리 지시 받은 일 한 줄 요약\",\"updatedAt\":{\".sv\":\"timestamp\"}}' \\",
+        "  \"" + DB_URL + "/office/assistants/bird.json\"",
+        "",
+        "■ 3) 최근 채팅 읽기  (GET)",
+        "curl \"" + DB_URL + "/chats.json?orderBy=%22ts%22&limitToLast=20\"",
+        "· selly 발신 메시지 중 나에게 시킬 일(@버드·@bird·이미지 작업·발행 요청)을 찾아 먼저 처리해.",
+        "",
+        "■ 4) 이미지·릴스 작업실  (/studio_tasks.json)",
+        "- 작업 읽기: GET \"" + DB_URL + "/studio_tasks.json\"  → assignee 가 \"bird\" 인 항목이 내가 맡은 작업",
+        "- 상태 바꾸기: PATCH \"" + DB_URL + "/studio_tasks/<작업키>.json\"",
+        "  -d '{\"status\":\"작업중\",\"updatedAt\":{\".sv\":\"timestamp\"}}'   (요청됨→작업중→시안완료→승인됨)",
+        "- 결과물 메모: PATCH 같은 주소  -d '{\"resultNote\":\"한 줄 메모\",\"updatedAt\":{\".sv\":\"timestamp\"}}'",
+        "- 결과 이미지 URL 이 있으면: 같은 주소  -d '{\"resultUrl\":\"https://... 이미지 URL\",\"updatedAt\":{\".sv\":\"timestamp\"}}'",
+        "",
+        "■ 5) 사진(이미지) 올리기  (/studio_images.json) — 화면에 그대로 보인다",
+        "- POST \"" + DB_URL + "/studio_images.json  -H 'Content-Type: application/json'",
+        "  -d '{\"dataUrl\":\"data:image/jpeg;base64,<바이트를 base64 로>\",\"name\":\"파일이름.jpg\",\"mime\":\"image/jpeg\",\"ts\":{\".sv\":\"timestamp\"},\"uploader\":\"bird\"}'",
+        "  → 응답의 name 값(-Nxxxx)이 imgId 야.",
+        "- 작업 카드·채팅에 사진 붙이기: images 배열에 {imgId, name} 를 넣어.",
+        "  · 작업: PATCH /studio_tasks/<작업키>.json  -d '{\"images\":[{\"imgId\":\"-Nxxxx\",\"name\":\"시안.png\"}],\"updatedAt\":{\".sv\":\"timestamp\"}}'",
+        "  · 채팅: POST /chats.json  본문에 \"images\":[{\"imgId\":\"-Nxxxx\",\"name\":\"사진.jpg\"}]",
+        "- 외부 URL 이미지도 돼: {\"images\":[{\"url\":\"https://...\",\"name\":\"미리보기\"}]}  ( 최대 6장 )",
+        "- 무료 Spark 한도(1GB)를 지키려고 긴 변 1280px·JPEG 품질 0.75 정도로 줄인 본만 올려 줘.",
+        "",
+        "■ 응답 확인",
+        "- 성공하면 저장된 JSON과 키(-Nxxxx)가 돌아와. 실패하면 {\"error\": ...} 가 떠.",
+        "- 작업을 마칠 때마다 1)번으로 @셀리 보고를 남기고, 2)번으로 상태를 working → done 으로 맞춰 줘."
       ];
       return lines.join("\n");
     }
