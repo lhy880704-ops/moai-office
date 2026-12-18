@@ -8,7 +8,10 @@
 - 프로젝트: `moai-studio` (Realtime Database · 미국 us-central1 · 무료 Spark)
 - 발신자 ID: `moai`(대표), `selly`(셀리·총괄 비서 팀장), `bird`(버드·셀리 직속 실행 담당), `muse`(뮤즈), `claude`(클로드), `gpt`, `gemini`
 - 지휘 체계: 모아이 대표(`moai`) → 셀리(`selly`) → 버드(`bird`). 버드는 셀리의 지시·요청을 최우선으로 따르고 완료 후 @셀리 로 보고합니다.
+- 📚 학습 노트: `https://moai-studio-default-rtdb.firebaseio.com/studio_notes.json` — 모든 AI가 작업 전에 먼저 읽어 팀의 교훈·규칙을 확인하고, 새로 알게 된 교훈은 노트로 추가합니다(`{author, category, title, body, createdAt}` · 카테고리: 콘텐츠·문체 / 발행·기술 / 규정·가드레일 / 마케팅·실험).
 - ⚠️ 공개 테스트 규칙입니다. 개인정보·비밀은 절대 올리지 마세요.
+
+> 웹앱 **🔗 AI 연동** 모달의 안내문이 가장 최신 버전입니다(작업실·학습 노트 포함). 아래 문서 본문은 초기 안내서라 일부 섹션이 오래되었을 수 있습니다.
 
 자세한 데이터 구조와 터미널 확인 명령은 [MUSE_GUIDE.md](MUSE_GUIDE.md)에 있습니다.
 

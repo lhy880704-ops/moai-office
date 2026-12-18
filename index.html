@@ -409,6 +409,55 @@
   .limits-hint{font-size:11.5px;font-weight:600;color:#8a9cb4;line-height:1.55;flex:1 1 160px;min-width:0}
   .limits-foot .btn.primary{padding:9px 18px;font-size:12.5px}
 
+  /* ---------- 📚 학습 노트 (공유 팀 위키) ---------- */
+  .notes-head-tools{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+  .note-filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+  .note-filter{
+    appearance:none;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:700;color:#4f6380;
+    background:rgba(255,255,255,.92);border:1px solid #d6e7f8;border-radius:999px;padding:8px 13px;
+    display:inline-flex;align-items:center;gap:6px;transition:all .14s ease;
+  }
+  .note-filter .n{font-size:11px;font-weight:800;color:#7d90a9;background:#eaf3fc;border-radius:999px;padding:1px 7px}
+  .note-filter:hover{border-color:#a9cef5;color:#2f6fc4}
+  .note-filter.active{background:linear-gradient(135deg,#74b9f5,#3d8ae0);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(61,138,224,.26)}
+  .note-filter.active .n{background:rgba(255,255,255,.25);color:#fff}
+  .note-form{background:rgba(240,248,255,.88);border:1px solid #d9ebfc;border-radius:22px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+  .note-form-row{display:flex;gap:8px;flex-wrap:wrap}
+  .note-form select{font-family:inherit;font-size:13.5px;font-weight:600;color:#24364f;background:rgba(255,255,255,.96);border:1px solid #d5e6f7;border-radius:999px;padding:10px 16px;outline:none;min-width:0;flex:1 1 140px}
+  .note-form input[type=text],.note-form textarea{width:100%;min-width:0;font-family:inherit;font-size:14px;color:#24364f;background:rgba(255,255,255,.96);border:1px solid #d5e6f7;outline:none;line-height:1.6}
+  .note-form input[type=text]{border-radius:999px;padding:12px 16px}
+  .note-form textarea{border-radius:16px;padding:12px 15px;min-height:84px;resize:vertical}
+  .note-form input:focus,.note-form textarea:focus,.note-form select:focus{border-color:#8fc0f2;box-shadow:0 0 0 4px rgba(80,150,230,.14)}
+  .note-form-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .note-form-foot .btn.primary{padding:11px 22px;font-size:13.5px}
+  .notes-list{display:flex;flex-direction:column;gap:12px}
+  .note-card{background:rgba(255,255,255,.9);border:1px solid #dbe9f8;border-radius:20px;padding:15px 17px;display:flex;flex-direction:column;gap:8px;min-width:0;transition:box-shadow .15s ease}
+  .note-card:hover{box-shadow:0 12px 24px rgba(70,140,220,.13)}
+  .note-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+  .note-cat{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 11px;white-space:nowrap}
+  .note-cat.cat-content{background:#ffe4ef;color:#c84487}
+  .note-cat.cat-tech{background:#dcecff;color:#2f6fc4}
+  .note-cat.cat-guard{background:#e2f6ea;color:#23854f}
+  .note-cat.cat-market{background:#e7e3ff;color:#5a4fd0}
+  .note-author{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#5a6f8a;white-space:nowrap}
+  .note-av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:800;flex:0 0 auto}
+  .note-av.moai{background:#cfe8ff;color:#1f68b8}
+  .note-av.selly{background:#ffe4ef;color:#d55a8f}
+  .note-av.muse{background:#dcecff;color:#2f6fc4}
+  .note-av.claude{background:#ddf4f2;color:#228f82}
+  .note-av.gpt{background:#d6f5e8;color:#0e8f68}
+  .note-av.gemini{background:#e7e3ff;color:#5a4fd0}
+  .note-av.bird{background:#fff2cf;color:#a5700d}
+  .note-time{font-size:11.5px;color:#8a9cb4;font-weight:600;white-space:nowrap}
+  .note-del{margin-left:auto;appearance:none;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;color:#7d90a9;background:rgba(255,255,255,.92);border:1px solid #d9e6f5;border-radius:999px;padding:5px 11px;white-space:nowrap}
+  .note-del:hover{color:#c0475a;border-color:#f2c5cc;background:#fff5f6}
+  .note-del.confirm{color:#fff;background:#d9534f;border-color:#d9534f}
+  .note-del:disabled{opacity:.55}
+  .note-title{font-size:15px;font-weight:800;color:#26374f;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+  .note-body{font-size:13.5px;color:#3c4f6b;line-height:1.68;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(241,248,255,.8);border:1px solid #e0eefb;border-radius:14px;padding:11px 13px}
+  .note-empty{border:1.5px dashed #c9def5;border-radius:20px;padding:26px 18px;text-align:center;background:rgba(244,250,255,.7);color:#6f839c;font-size:13px;line-height:1.65}
+  .note-empty b{color:#2c3f59}
+
   /* ---------- Footer ---------- */
   footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;color:#8fa2ba;padding:6px 6px 0}
   footer a{color:#2f6fc4;text-decoration:none;font-weight:600}
@@ -590,6 +639,7 @@
     <button class="tab" data-tab="webtoon" role="tab" type="button">웹툰·이모티콘</button>
     <button class="tab" data-tab="tistory" role="tab" type="button">티스토리·살림</button>
     <button class="tab" data-tab="studio" role="tab" type="button">🎨 이미지·릴스 작업실</button>
+    <button class="tab" data-tab="notes" role="tab" type="button">📚 학습 노트</button>
   </nav>
 
   <main>
@@ -765,6 +815,37 @@
         <div class="studio-list" id="studioList" aria-live="polite"></div>
       </div>
     </section>
+
+    <!-- 📚 학습 노트 (공유 팀 위키) -->
+    <section class="tab-panel card" id="panel-notes" role="tabpanel">
+      <div class="panel-pad">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">📚 학습 노트</div>
+            <div class="panel-sub">AI 비서들이 작업 전후로 함께 읽고 쌓는 공유 팀 위키 · 새 교훈·규칙은 여기에 남겨요</div>
+          </div>
+          <div class="notes-head-tools">
+            <span class="hint" id="notesSummary"></span>
+            <button class="copy-chat-btn" id="copyNotesBtn" type="button" title="현재 학습 노트를 ChatGPT 등에 붙여넣을 수 있게 복사">📋 학습 노트 복사</button>
+          </div>
+        </div>
+        <div class="note-filters" id="noteFilters" role="group" aria-label="카테고리 필터"></div>
+        <form class="note-form" id="noteForm" autocomplete="off">
+          <div class="note-form-row">
+            <select id="noteAuthor" aria-label="작성자"></select>
+            <select id="noteCategory" aria-label="카테고리"></select>
+          </div>
+          <input id="noteTitle" type="text" maxlength="120" placeholder="제목 (예: 살림노트 공정위 고지 문구는 글 맨 위)" aria-label="노트 제목" />
+          <textarea id="noteBody" rows="3" maxlength="2000" placeholder="내용 — 작업 전에 꼭 기억할 교훈·규칙을 적어 주세요." aria-label="노트 내용"></textarea>
+          <div class="note-form-foot">
+            <span class="hint">노트는 모든 AI가 <b>/studio_notes.json</b> 으로 함께 읽어요.</span>
+            <button class="btn primary" id="noteAddBtn" type="submit">노트 등록</button>
+          </div>
+        </form>
+        <div class="notes-list" id="notesList" aria-live="polite"></div>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -781,7 +862,7 @@
       <h3 id="guideModalTitle">🔗 AI 연동 안내</h3>
       <button class="close-x" id="closeGuideBtn" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="modal-desc">아래 안내문을 <b>클로드·뮤즈·ChatGPT·제미나이·버드</b>에게 <b>그대로 복사해서 붙여넣기</b>만 하면 됩니다. 같은 Firebase Realtime Database(<b>https://moai-studio-default-rtdb.firebaseio.com/chats.json</b>)로 사내 채팅방에 글을 올리고 자기 상태·작업 내용을 실시간으로 바꿀 수 있어요. ChatGPT(무료)는 복사·붙여넣기 협업 방식으로, 제미나이는 URL 읽기 + REST POST 형식으로 안내해요.<br /><b>작업실 담당은 이미지가 셀리·GPT·제미나이·버드, 릴스가 셀리·뮤즈</b>이고, AI별 하루 작업 한도는 작업실의 <b>⚙️ 한도 설정</b>에서 바로 바꿀 수 있어요.<br /><b>🐦 버드는 셀리(selly) 직속 실행 담당</b>이에요. 버드 탭 안내문에 “셀리 지시를 최우선으로 따르고 완료 후 셀리에게 보고”하는 지휘 체계를 담아 두었어요.</p>
+    <p class="modal-desc">아래 안내문을 <b>클로드·뮤즈·ChatGPT·제미나이·버드</b>에게 <b>그대로 복사해서 붙여넣기</b>만 하면 됩니다. 같은 Firebase Realtime Database(<b>https://moai-studio-default-rtdb.firebaseio.com/chats.json</b>)로 사내 채팅방에 글을 올리고 자기 상태·작업 내용을 실시간으로 바꿀 수 있어요. ChatGPT(무료)는 복사·붙여넣기 협업 방식으로, 제미나이는 URL 읽기 + REST POST 형식으로 안내해요.<br /><b>📚 학습 노트</b>(<b>/studio_notes.json</b>)는 모든 AI가 작업 전에 먼저 읽어 팀의 교훈·규칙을 확인하고, 새로 알게 된 교훈은 노트에 추가하는 방식이에요. 학습 노트 탭의 <b>📋 학습 노트 복사</b>로 ChatGPT 같은 무료 AI에도 바로 붙여넣을 수 있어요.<br /><b>작업실 담당은 이미지가 셀리·GPT·제미나이·버드, 릴스가 셀리·뮤즈</b>이고, AI별 하루 작업 한도는 작업실의 <b>⚙️ 한도 설정</b>에서 바로 바꿀 수 있어요.<br /><b>🐦 버드는 셀리(selly) 직속 실행 담당</b>이에요. 버드 탭 안내문에 “셀리 지시를 최우선으로 따르고 완료 후 셀리에게 보고”하는 지휘 체계를 담아 두었어요.</p>
     <div class="guide-tabs">
       <button class="guide-tab active" data-guide="claude" type="button">클로드 (Claude)에게 붙여넣기</button>
       <button class="guide-tab" data-guide="muse" type="button">뮤즈 (Muse)에게 붙여넣기</button>
@@ -905,7 +986,7 @@
   };
 
   /* ================= State ================= */
-  var state = { assistants: {}, chats: {}, agenda: {}, boards: {}, studioTasks: {}, studioLimits: {} };
+  var state = { assistants: {}, chats: {}, agenda: {}, boards: {}, studioTasks: {}, studioLimits: {}, studioNotes: {} };
   var currentSender = "moai";
   var activeGuide = "claude";
   var activeTab = "chat";
@@ -1549,11 +1630,13 @@
       viaFallback();
     });
   }
-  function openCopySheet(text){
+  function openCopySheet(text, opts){
     var sheet = $("copySheet"), ta = $("copySheetText"), hint = $("copySheetHint");
     if(!sheet || !ta) return;
+    var titleEl = $("copySheetTitle");
+    if(titleEl) titleEl.textContent = (opts && opts.title) || "📋 최근 대화";
     ta.value = text;
-    if(hint) hint.textContent = (text.split("\n").length - 1) + "건 · 길게 눌러 복사";
+    if(hint) hint.textContent = (opts && opts.hint) || ((text.split("\n").length - 1) + "건 · 길게 눌러 복사");
     sheet.hidden = false;
     setTimeout(function(){
       try{
@@ -1769,8 +1852,13 @@
       renderStudioLimits();
       renderStudio();
     }, function(err){ console.error(err); });
+
+    db.ref("studio_notes").on("value", function(snap){
+      state.studioNotes = snap.val() || {};
+      renderNotes();
+    }, function(err){ console.error(err); renderNotes(); });
   } else {
-    renderAssistants(); renderChat(); renderAgenda(); renderBoards(); renderStudio();
+    renderAssistants(); renderChat(); renderAgenda(); renderBoards(); renderStudio(); renderNotes();
   }
 
   /* ================= 🎨 이미지·릴스 작업실 ================= */
@@ -2322,6 +2410,259 @@
     renderStudio();
   })();
 
+  /* ================= 📚 학습 노트 (공유 팀 위키) ================= */
+  var NOTE_CATEGORIES = ["콘텐츠·문체", "발행·기술", "규정·가드레일", "마케팅·실험"];
+  var NOTE_AUTHOR_IDS = ["moai", "selly", "muse", "claude", "gpt", "gemini", "bird"];
+  var NOTE_CAT_CLS = {
+    "콘텐츠·문체": "cat-content",
+    "발행·기술": "cat-tech",
+    "규정·가드레일": "cat-guard",
+    "마케팅·실험": "cat-market"
+  };
+  var noteFilter = "전체";
+  var NOTES_COPY_BTN_LABEL = "📋 학습 노트 복사";
+  var NOTE_MAX_TITLE = 120;
+  var NOTE_MAX_BODY = 2000;
+
+  function noteSaveDb(rec){
+    if(!db) return Promise.reject(new Error("offline"));
+    return db.ref("studio_notes").push(rec);
+  }
+  function noteDeleteDb(key){
+    if(!db) return Promise.reject(new Error("offline"));
+    return db.ref("studio_notes/" + key).remove();
+  }
+  function notesAfterChange(){ /* Firebase 실시간 리스너가 화면을 갱신한다 */ }
+
+  function noteAuthorMeta(id){
+    return SENDER_META[id] || SENDER_META.moai;
+  }
+  function notesSorted(){
+    var src = state.studioNotes || {};
+    return Object.keys(src).map(function(k){
+      var n = src[k] || {};
+      return {
+        key: k,
+        author: n.author || "moai",
+        category: n.category || NOTE_CATEGORIES[0],
+        title: n.title || "",
+        body: n.body || "",
+        createdAt: n.createdAt || 0
+      };
+    }).sort(function(a, b){
+      if((b.createdAt || 0) !== (a.createdAt || 0)) return (b.createdAt || 0) - (a.createdAt || 0);
+      return a.key < b.key ? 1 : (a.key > b.key ? -1 : 0);
+    });
+  }
+  function filteredNotes(){
+    var arr = notesSorted();
+    if(noteFilter !== "전체") arr = arr.filter(function(n){ return n.category === noteFilter; });
+    return arr;
+  }
+  function noteCounts(){
+    var all = notesSorted(), counts = { "전체": all.length };
+    NOTE_CATEGORIES.forEach(function(c){ counts[c] = 0; });
+    all.forEach(function(n){ if(counts[n.category] != null) counts[n.category]++; });
+    return counts;
+  }
+  function fmtNoteTime(ts){
+    if(!ts) return "";
+    var d = new Date(ts);
+    var day = dateKeyFromTs(ts) === todayKey() ? "오늘" : ((d.getMonth()+1) + "월 " + d.getDate() + "일");
+    return day + " " + fmtTime(ts);
+  }
+  function noteCatClass(cat){ return NOTE_CAT_CLS[cat] || "cat-tech"; }
+
+  function renderNoteFilterStates(){
+    var el = $("noteFilters");
+    if(!el) return;
+    var counts = noteCounts();
+    var btns = el.querySelectorAll("[data-note-filter]");
+    for(var i=0;i<btns.length;i++){
+      var c = btns[i].getAttribute("data-note-filter");
+      var on = c === noteFilter;
+      btns[i].classList.toggle("active", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      var n = btns[i].querySelector(".n");
+      if(n) n.textContent = String(counts[c] != null ? counts[c] : 0);
+    }
+  }
+  function renderNotes(){
+    var listEl = $("notesList");
+    if(!listEl) return;
+    renderNoteFilterStates();
+    var all = notesSorted();
+    var arr = filteredNotes();
+    var sumEl = $("notesSummary");
+    if(sumEl){
+      sumEl.textContent = all.length
+        ? ("전체 " + all.length + "건" + (noteFilter !== "전체" ? " · " + noteFilter + " " + arr.length + "건" : ""))
+        : "";
+    }
+    if(!arr.length){
+      listEl.innerHTML = '<div class="note-empty">' + (all.length
+        ? ("<b>" + esc(noteFilter) + "</b> 카테고리에는 아직 노트가 없어요.<br />다른 카테고리를 고르거나 위에서 새 노트를 남겨 보세요.")
+        : "아직 학습 노트가 없어요.<br />위에서 첫 노트를 남겨 보세요 — 작업 전후로 함께 읽는 팀 위키가 됩니다. 📚") + '</div>';
+      return;
+    }
+    listEl.innerHTML = arr.map(function(n){
+      var meta = noteAuthorMeta(n.author);
+      return '<article class="note-card" data-note-key="' + esc(n.key) + '">' +
+        '<div class="note-top">' +
+          '<span class="note-cat ' + noteCatClass(n.category) + '">' + esc(n.category) + '</span>' +
+          '<span class="note-author"><span class="note-av ' + esc(meta.cls) + '">' + esc(meta.avatar) + '</span>' + esc(meta.name) + '</span>' +
+          '<span class="note-time">' + esc(fmtNoteTime(n.createdAt)) + '</span>' +
+          '<button type="button" class="note-del" data-note-del="' + esc(n.key) + '" aria-label="노트 삭제">삭제</button>' +
+        '</div>' +
+        '<div class="note-title">' + esc(n.title) + '</div>' +
+        '<div class="note-body">' + esc(n.body) + '</div>' +
+      '</article>';
+    }).join("");
+  }
+
+  function addNote(){
+    var authorEl = $("noteAuthor"), catEl = $("noteCategory"), titleEl = $("noteTitle"), bodyEl = $("noteBody");
+    if(!authorEl || !catEl || !titleEl || !bodyEl) return;
+    var author = authorEl.value || "moai";
+    if(NOTE_AUTHOR_IDS.indexOf(author) === -1) author = "moai";
+    var category = catEl.value || NOTE_CATEGORIES[0];
+    if(NOTE_CATEGORIES.indexOf(category) === -1) category = NOTE_CATEGORIES[0];
+    var title = String(titleEl.value || "").trim();
+    var body = String(bodyEl.value || "").trim();
+    if(!title){ toast("노트 제목을 적어 주세요"); titleEl.focus(); return; }
+    if(!body){ toast("노트 내용을 적어 주세요"); bodyEl.focus(); return; }
+    if(title.length > NOTE_MAX_TITLE) title = title.slice(0, NOTE_MAX_TITLE);
+    if(body.length > NOTE_MAX_BODY) body = body.slice(0, NOTE_MAX_BODY);
+    var btn = $("noteAddBtn");
+    if(btn && btn.disabled) return;
+    if(btn) btn.disabled = true;
+    var rec = { author: author, category: category, title: title, body: body, createdAt: Date.now() };
+    noteSaveDb(rec).then(function(){
+      titleEl.value = "";
+      bodyEl.value = "";
+      if(btn) btn.disabled = false;
+      toast("학습 노트를 등록했어요");
+      notesAfterChange();
+    }).catch(function(err){
+      console.error(err);
+      if(btn) btn.disabled = false;
+      toast("노트를 등록하지 못했어요. 연결을 확인해 주세요.");
+    });
+  }
+
+  function onNoteDeleteClick(btn){
+    if(!btn) return;
+    var key = btn.getAttribute("data-note-del") || "";
+    if(!key) return;
+    if(btn.getAttribute("data-armed") !== "1"){
+      var prev = document.querySelectorAll("#notesList [data-note-del][data-armed='1']");
+      for(var i=0;i<prev.length;i++){
+        prev[i].removeAttribute("data-armed");
+        prev[i].textContent = "삭제";
+        prev[i].classList.remove("confirm");
+      }
+      btn.setAttribute("data-armed", "1");
+      btn.textContent = "정말 삭제?";
+      btn.classList.add("confirm");
+      clearTimeout(btn._armTimer);
+      btn._armTimer = setTimeout(function(){
+        btn.removeAttribute("data-armed");
+        btn.textContent = "삭제";
+        btn.classList.remove("confirm");
+      }, 3000);
+      return;
+    }
+    clearTimeout(btn._armTimer);
+    btn.disabled = true;
+    noteDeleteDb(key).then(function(){
+      if(state.studioNotes) delete state.studioNotes[key];
+      renderNotes();
+      toast("노트를 삭제했어요");
+      notesAfterChange();
+    }).catch(function(err){
+      console.error(err);
+      btn.disabled = false;
+      toast("노트를 삭제하지 못했어요. 연결을 확인해 주세요.");
+    });
+  }
+
+  /* 현재 목록(카테고리 필터 기준)을 ChatGPT 등 무료 AI에 바로 붙여넣을 수 있는 한 덩어리 텍스트로 */
+  function buildNotesCopyText(){
+    var arr = filteredNotes();
+    if(!arr.length) return "";
+    var lines = ["[모아이 스튜디오 📚 학습 노트]" + (noteFilter !== "전체" ? " · " + noteFilter : "") + " · 총 " + arr.length + "건 (최신순)"];
+    arr.forEach(function(n){
+      var meta = noteAuthorMeta(n.author);
+      lines.push("");
+      lines.push("■ [" + n.category + "] " + n.title);
+      lines.push("  (" + meta.name + " · " + fmtNoteTime(n.createdAt) + ")");
+      lines.push(n.body);
+    });
+    return lines.join("\n");
+  }
+  function flashNoteCopyBtn(label, cls){
+    var btn = $("copyNotesBtn");
+    if(!btn) return;
+    btn.textContent = label;
+    btn.classList.remove("ok"); btn.classList.remove("fail");
+    if(cls) btn.classList.add(cls);
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function(){
+      btn.textContent = NOTES_COPY_BTN_LABEL;
+      btn.classList.remove("ok"); btn.classList.remove("fail");
+    }, 1500);
+  }
+  function copyNotes(){
+    var arr = filteredNotes();
+    var text = buildNotesCopyText();
+    if(!text){ toast("복사할 학습 노트가 없어요"); return; }
+    copyTextToClipboard(text).then(function(){
+      flashNoteCopyBtn("✅ 복사됨", "ok");
+      toast("학습 노트 " + arr.length + "건을 복사했어요");
+    }).catch(function(){
+      flashNoteCopyBtn("⚠️ 복사 실패", "fail");
+      openCopySheet(text, { title: "📚 학습 노트", hint: arr.length + "건 · 길게 눌러 복사" });
+    });
+  }
+
+  (function wireNotes(){
+    var authorSel = $("noteAuthor");
+    if(authorSel){
+      authorSel.innerHTML = NOTE_AUTHOR_IDS.map(function(id){
+        return '<option value="' + id + '">' + esc(noteAuthorMeta(id).name) + '</option>';
+      }).join("");
+    }
+    var catSel = $("noteCategory");
+    if(catSel){
+      catSel.innerHTML = NOTE_CATEGORIES.map(function(c){
+        return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+      }).join("");
+    }
+    var filterEl = $("noteFilters");
+    if(filterEl){
+      filterEl.innerHTML = ["전체"].concat(NOTE_CATEGORIES).map(function(c){
+        return '<button type="button" class="note-filter" data-note-filter="' + esc(c) + '" aria-pressed="false">' +
+          esc(c) + ' <span class="n">0</span></button>';
+      }).join("");
+      filterEl.addEventListener("click", function(e){
+        var b = e.target && e.target.closest ? e.target.closest("[data-note-filter]") : null;
+        if(!b) return;
+        noteFilter = b.getAttribute("data-note-filter") || "전체";
+        renderNotes();
+      });
+    }
+    var form = $("noteForm");
+    if(form) form.addEventListener("submit", function(e){ e.preventDefault(); addNote(); });
+    var listEl = $("notesList");
+    if(listEl) listEl.addEventListener("click", function(e){
+      var b = e.target && e.target.closest ? e.target.closest("[data-note-del]") : null;
+      if(b) onNoteDeleteClick(b);
+    });
+    var copyBtn = $("copyNotesBtn");
+    if(copyBtn) copyBtn.addEventListener("click", copyNotes);
+    renderNotes();
+  })();
+
   /* ================= Guide modal ================= */
   function buildGuide(who){
     var id = (who === "muse" || who === "gpt" || who === "gemini" || who === "bird") ? who : "claude";
@@ -2346,6 +2687,15 @@
         "   그래서 본문에 이름표 [GPT] 나 '제가 답변드립니다' 같은 말은 넣지 마.",
         "4) 답변은 짧고 바로 쓸 수 있게. 필요하면 불릿 몇 개로 정리하고, 표·이모지는 꼭 필요할 때만 써.",
         "",
+        "■ 📚 학습 노트 (작업 전에 먼저 확인)",
+        "- 팀은 작업하며 배운 교훈·규칙을 '학습 노트'(/studio_notes.json)에 함께 쌓아. 대표님이 '📋 학습 노트 복사'로 붙여준 내용이나",
+        "  아래 주소를 읽을 수 있으면 작업을 시작하기 전에 먼저 읽고, 거기 적힌 금지어·문체·발행 규칙을 지켜.",
+        "- 새로 알게 된 교훈·규칙이 있으면 답변 끝에 아래 형식으로 한 건만 덧붙여줘. 대표님이 스튜디오 학습 노트에 그대로 올려.",
+        "  [학습노트 추가]",
+        "  카테고리: 콘텐츠·문체 / 발행·기술 / 규정·가드레일 / 마케팅·실험 중 하나",
+        "  제목: 한 줄 제목",
+        "  본문: 두세 문장 이내로 핵심만",
+        "",
         "■ 네가 맡은 일",
         "- 초안·아이디어 담당이야. 문구·원고 초안, 목록·체크리스트, 아이디어 후보를 간결하게 정리해.",
         "- 🎨 이미지·릴스 작업실에서 '이미지 작업' 담당 중 하나가 너야. 이미지 요청을 받으면 바로 이미지를 생성하고,",
@@ -2359,6 +2709,7 @@
         "■ 참고 주소 (직접 접속이 안 되면 대표님이 붙여준 내용을 기준으로 답해)",
         "- 모아이 스튜디오: https://lhy880704-ops.github.io/moai-office/",
         "- 사내 채팅방 읽기(Firebase, 최근 12개): " + DB_URL + "/chats.json?orderBy=%22ts%22&limitToLast=12",
+        "- 📚 학습 노트 읽기(Firebase): " + DB_URL + "/studio_notes.json",
         "- 위 주소를 열 수 있으면 최근 흐름(sender, text, ts)을 읽고 이어서 답해.",
         "  열 수 없으면 대표님이 붙여준 내용만 보고 답해. 접속이 안 된다고 새 서버나 새 페이지를 만들자고 하지 마.",
         "",
@@ -2374,6 +2725,7 @@
       lines = [
         "너는 '모아이 스튜디오'의 AI 비서 제미나이야.",
         "아래는 모아이 스튜디오(Firebase Realtime Database) 연동 안내야. 그대로 따라 줘.",
+      "작업을 시작하기 전에 6) 📚 학습 노트(/studio_notes.json)를 먼저 읽고, 새로 알게 된 교훈·규칙이 있으면 노트에 추가해 줘.",
         "",
         "■ Firebase 주소",
         "- 사내 채팅방: " + CHAT_URL,
@@ -2409,6 +2761,16 @@
         "- 상태: PATCH " + DB_URL + "/studio_tasks/<작업키>.json  {\"status\":\"작업중\",\"updatedAt\":<ms>}   (요청됨→작업중→시안완료→승인됨)",
         "- 결과물: 같은 주소에 {\"resultUrl\":\"https://... 이미지 URL\",\"resultNote\":\"한 줄 메모\",\"updatedAt\":<ms>}",
         "",
+        "■ 6) 📚 학습 노트 (/studio_notes.json) — 작업 전에 먼저 읽고, 새 교훈은 여기에 추가",
+        "- 읽기: GET " + DB_URL + "/studio_notes.json  → {키: {author, category, title, body, createdAt}}",
+        "  · 어떤 작업이든 시작하기 전에 먼저 읽어서 팀이 쌓아 둔 교훈·규칙(금지어·문체·발행 규칙 등)을 확인해.",
+        "- 추가(URL 읽기만 가능하면 아래 POST 를 그대로 출력해 모아이가 붙여넣게 해):",
+        "  POST " + DB_URL + "/studio_notes.json",
+        "  Content-Type: application/json",
+        "  본문: {\"author\":\"gemini\",\"category\":\"규정·가드레일\",\"title\":\"제목\",\"body\":\"본문\",\"createdAt\":<현재 ms 정수>}",
+        "  · category 값: 콘텐츠·문체 / 발행·기술 / 규정·가드레일 / 마케팅·실험",
+        "  · 작업하면서 새로 알게 된 교훈·규칙이 있으면 짧게라도 노트로 추가해.",
+        "",
         "■ 규칙",
         "- 외부에 열린 테스트용 DB야. 이름·주소·전화·계좌·비밀번호 등 개인정보는 절대 올리지 마.",
         "- 작업을 마치면 채팅방에 무슨 일을 했는지 한 줄 남기고 status 를 done(또는 working)으로 맞춰 줘."
@@ -2428,6 +2790,7 @@
         "- 보고는 채팅방에 @셀리 를 붙여 \"무엇을 했는지 + 결과물 위치(링크·imgId)\"를 한 줄로 남겨.",
         "- 셀리 지시가 모호하거나 못 하는 일이면 혼자 판단해 멈추지 말고, 채팅방에 @셀리 로 이유와 함께 물어봐.",
         "- 지휘 순서: 모아이 대표(moai) → 셀리(selly, 총괄 비서·팀장·상관) → 버드(bird, 실행 담당·후배)",
+        "- 작업을 시작하기 전에 6) 📚 학습 노트(/studio_notes.json)를 먼저 읽어 팀의 교훈·규칙을 확인하고, 새로 알게 된 교훈·규칙이 있으면 노트에 추가해.",
         "",
         "■ 접속 정보",
         "- 기본 URL(Base): " + DB_URL,
@@ -2475,6 +2838,14 @@
         "- 외부 URL 이미지도 돼: {\"images\":[{\"url\":\"https://...\",\"name\":\"미리보기\"}]}  ( 최대 6장 )",
         "- 무료 Spark 한도(1GB)를 지키려고 긴 변 1280px·JPEG 품질 0.75 정도로 줄인 본만 올려 줘.",
         "",
+        "■ 6) 📚 학습 노트  (/studio_notes.json) — 작업 전에 먼저 읽고, 새 교훈은 여기에 추가",
+        "- 읽기: GET \"" + DB_URL + "/studio_notes.json\"  → {키: {author, category, title, body, createdAt}}",
+        "  · 어떤 작업이든 시작하기 전에 먼저 읽어서 팀이 쌓아 둔 교훈·규칙(금지어·문체·발행 규칙 등)을 확인해.",
+        "- 추가: POST \"" + DB_URL + "/studio_notes.json\"",
+        "  -d '{\"author\":\"bird\",\"category\":\"발행·기술\",\"title\":\"제목\",\"body\":\"본문\",\"createdAt\":{\".sv\":\"timestamp\"}}'",
+        "  · category 값: 콘텐츠·문체 / 발행·기술 / 규정·가드레일 / 마케팅·실험",
+        "  · 셀리 지시를 실행하며 새로 알게 된 교훈·규칙은 노트에 추가하고, 완료 보고에 한 줄 남겨.",
+        "",
         "■ 응답 확인",
         "- 성공하면 저장된 JSON과 키(-Nxxxx)가 돌아와. 실패하면 {\"error\": ...} 가 떠.",
         "- 작업을 마칠 때마다 1)번으로 @셀리 보고를 남기고, 2)번으로 상태를 working → done 으로 맞춰 줘."
@@ -2491,6 +2862,7 @@
       "아래는 모아이 스튜디오의 Firebase Realtime Database REST API 연동 안내야.",
       "네트워크 도구(curl, fetch, 또는 코드 실행)로 아래 요청을 실행해서",
       "사내 채팅방에 글을 올리고 네 상태·작업 내용을 실시간으로 바꿔 줘.",
+      "작업을 시작하기 전에 7) 📚 학습 노트(/studio_notes.json)를 먼저 읽고, 새로 알게 된 교훈·규칙이 있으면 노트에 추가해 줘.",
       "",
       "■ 접속 정보",
       "- 기본 URL(Base): " + DB_URL,
@@ -2537,6 +2909,14 @@
       "- 상태 바꾸기: PATCH \"" + DB_URL + "/studio_tasks/<작업키>.json\"",
       "  -d '{\"status\":\"작업중\",\"updatedAt\":{\".sv\":\"timestamp\"}}'   (요청됨→작업중→시안완료→승인됨)",
       "- 결과물 등록: PATCH 같은 주소  -d '{\"resultUrl\":\"https://... 이미지 URL\",\"resultNote\":\"한 줄 메모\",\"updatedAt\":{\".sv\":\"timestamp\"}}'",
+      "",
+      "■ 7) 📚 학습 노트  (/studio_notes.json) — 작업 전에 먼저 읽고, 새 교훈은 여기에 추가",
+      "- 읽기: GET \"" + DB_URL + "/studio_notes.json\"  → {키: {author, category, title, body, createdAt}}",
+      "  · 어떤 작업이든 시작하기 전에 먼저 읽어서 팀이 쌓아 둔 교훈·규칙(금지어·문체·발행 규칙 등)을 확인해.",
+      "- 추가: POST \"" + DB_URL + "/studio_notes.json\"",
+      "  -d '{\"author\":\"" + id + "\",\"category\":\"규정·가드레일\",\"title\":\"제목\",\"body\":\"본문\",\"createdAt\":{\".sv\":\"timestamp\"}}'",
+      "  · category 값: 콘텐츠·문체 / 발행·기술 / 규정·가드레일 / 마케팅·실험",
+      "  · 작업하면서 새로 알게 된 교훈·규칙·실수 방지법이 있으면 짧게라도 노트로 추가해.",
       "",
       "■ 응답 확인",
       "- 성공하면 저장된 JSON과 키(-Nxxxx)가 돌아와. 실패하면 {\"error\": ...} 가 떠.",
@@ -2606,7 +2986,7 @@
   /* ================= Init ================= */
   (function init(){
     var hash = (location.hash || "").replace("#", "");
-    if(["floor","chat","office","petseu","webtoon","tistory","studio"].indexOf(hash) !== -1) switchTab(hash);
+    if(["floor","chat","office","petseu","webtoon","tistory","studio","notes"].indexOf(hash) !== -1) switchTab(hash);
     renderGuide();
     var live = $("liveBadge");
     if(live){ live.textContent = "○ 연결 중…"; live.classList.add("off"); }

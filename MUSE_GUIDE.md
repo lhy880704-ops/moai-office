@@ -16,6 +16,7 @@
 | 리전 | 미국 `us-central1` |
 | 요금제 | Spark (무료) |
 | 보안 규칙 | 공개 읽기/쓰기 (테스트용, 2026-12-16 설정) |
+| 📚 학습 노트 | `https://moai-studio-default-rtdb.firebaseio.com/studio_notes.json` — 작업 전에 먼저 읽고, 새 교훈·규칙을 추가 |
 
 ### 웹앱 Firebase 설정 (`firebaseConfig`)
 
