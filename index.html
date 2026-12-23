@@ -1035,7 +1035,7 @@
             <span class="cal-detail-sub" id="calDetailSub"></span>
           </div>
           <div class="cal-day-list" id="calDayList" aria-live="polite"></div>
-          <form class="cal-form" id="calForm" autocomplete="off">
+          <form class="cal-form" id="calForm" autocomplete="off" novalidate>
             <div class="cal-form-title" id="calFormTitle">＋ 이 날짜에 일정 추가</div>
             <div class="cal-form-row">
               <input type="date" id="calDate" aria-label="날짜" />
@@ -3396,8 +3396,8 @@
       var catCls = CAL_CAT_CLS[r.category];
       var who = calAssigneeName(r.assignee);
       var repHtml = "";
-      if(r.repeat === "daily") repHtml = '<span class="cal-event-meta">🔁 매일</span>';
-      else if(r.repeat === "weekly") repHtml = '<span class="cal-event-meta">🔁 매주 ' + r.dow.map(function(d){ return KST_DOW[d]; }).join("·") + '</span>';
+      if(r.repeat === "daily") repHtml = '<span class="cal-event-meta">반복 · 매일</span>';
+      else if(r.repeat === "weekly") repHtml = '<span class="cal-event-meta">반복 · 매주 ' + r.dow.map(function(d){ return KST_DOW[d]; }).join("·") + '</span>';
       return '<div class="cal-event' + (ev.done ? " done" : "") + '" data-cal-key="' + esc(r.key) + '">' +
         '<input class="check" type="checkbox" data-cal-done="' + esc(r.key) + '" data-cal-date="' + esc(day) + '"' + (ev.done ? " checked" : "") + ' aria-label="완료 체크" />' +
         '<div class="cal-event-main">' +
