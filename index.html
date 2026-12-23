@@ -448,6 +448,7 @@
   .note-av.gpt{background:#d6f5e8;color:#0e8f68}
   .note-av.gemini{background:#e7e3ff;color:#5a4fd0}
   .note-av.bird{background:#fff2cf;color:#a5700d}
+  .note-av.vooy{background:#ffe6df;color:#b2432a}
   .note-time{font-size:11.5px;color:#8a9cb4;font-weight:600;white-space:nowrap}
   .note-del{margin-left:auto;appearance:none;cursor:pointer;font-family:inherit;font-size:11.5px;font-weight:700;color:#7d90a9;background:rgba(255,255,255,.92);border:1px solid #d9e6f5;border-radius:999px;padding:5px 11px;white-space:nowrap}
   .note-del:hover{color:#c0475a;border-color:#f2c5cc;background:#fff5f6}
@@ -492,6 +493,10 @@
   /* ---------- 🐦 버드 (셀리 직속 실행 담당) ---------- */
   .av.bird{background:#fff2cf;color:#a5700d}
   .desk .desk-av.bird{background:#fff2cf;color:#a5700d}
+
+  /* ---------- 🦊 부이 (셀리 직속 펫츠유 네이버 블로그 업로드 담당) ---------- */
+  .av.vooy{background:#ffe6df;color:#b2432a}
+  .desk .desk-av.vooy{background:#ffe6df;color:#b2432a}
 
   /* ---------- 📷 이미지 첨부·미리보기·다운로드 ---------- */
   .attach-btn{
@@ -608,14 +613,14 @@
         <h1>모아이 스튜디오</h1>
       </div>
     </div>
-    <p class="subtitle">모아이의 1인 AI 오피스 · 셀리(피클)·뮤즈·클로드·GPT·제미나이·버드가 함께 일하고 있어요</p>
-    <div class="status-pill"><span class="dot green"></span> 근무 중 <span class="muted">· 대표 모아이 + AI 비서 6</span></div>
+    <p class="subtitle">모아이의 1인 AI 오피스 · 셀리(피클)·뮤즈·클로드·GPT·제미나이·버드·부이가 함께 일하고 있어요</p>
+    <div class="status-pill"><span class="dot green"></span> 근무 중 <span class="muted">· 대표 모아이 + AI 비서 7</span></div>
   </header>
 
   <!-- Assistants -->
   <section class="assistants card" aria-label="AI 비서 현황">
     <div class="section-head">
-      <h2>AI 비서 6명이 사무실에 있어요</h2>
+      <h2>AI 비서 7명이 사무실에 있어요</h2>
       <div class="head-actions">
         <button class="btn ghost" id="openGuideBtn" type="button">🔗 AI 연동</button>
         <button class="btn pink" id="inviteBtn" type="button">＋ 새 AI 초대</button>
@@ -664,7 +669,7 @@
         <div class="hash-avatar" aria-hidden="true">#</div>
         <div class="chat-head-main">
           <div class="chat-title">모아이-스튜디오</div>
-          <div class="chat-sub">부서원 6명 · 대표 모아이 · 비서 6</div>
+          <div class="chat-sub">부서원 7명 · 대표 모아이 · 비서 7</div>
         </div>
         <div class="chat-head-tools">
           <span class="live-badge" id="liveBadge">● 실시간 연결</span>
@@ -683,6 +688,7 @@
           <span class="sender-chip" data-sender="gpt">GPT</span>
           <span class="sender-chip" data-sender="gemini">제미나이</span>
           <span class="sender-chip" data-sender="bird">버드</span>
+          <span class="sender-chip" data-sender="vooy">부이</span>
         </div>
         <div class="quick-row" id="quickRow" aria-label="빠른 문구">
           <span class="quick-chip" data-text="오늘 한 일 완료!">오늘 한 일 완료!</span>
@@ -771,7 +777,7 @@
         <div class="panel-head">
           <div>
             <div class="panel-title">🎨 이미지·릴스 작업실</div>
-            <div class="panel-sub">API 키 없이 무료 운영 · 이미지는 셀리·GPT·제미나이·버드, 릴스는 셀리·뮤즈가 맡아요 · 하루 한도는 ⚙️ 한도 설정에서 조절</div>
+            <div class="panel-sub">API 키 없이 무료 운영 · 이미지는 셀리·GPT·제미나이·버드·부이, 릴스는 셀리·뮤즈가 맡아요 · 하루 한도는 ⚙️ 한도 설정에서 조절</div>
           </div>
           <span class="hint" id="studioSummary"></span>
         </div>
@@ -862,13 +868,14 @@
       <h3 id="guideModalTitle">🔗 AI 연동 안내</h3>
       <button class="close-x" id="closeGuideBtn" type="button" aria-label="닫기">✕</button>
     </div>
-    <p class="modal-desc">아래 안내문을 <b>클로드·뮤즈·ChatGPT·제미나이·버드</b>에게 <b>그대로 복사해서 붙여넣기</b>만 하면 됩니다. 같은 Firebase Realtime Database(<b>https://moai-studio-default-rtdb.firebaseio.com/chats.json</b>)로 사내 채팅방에 글을 올리고 자기 상태·작업 내용을 실시간으로 바꿀 수 있어요. ChatGPT(무료)는 복사·붙여넣기 협업 방식으로, 제미나이는 URL 읽기 + REST POST 형식으로 안내해요.<br /><b>📚 학습 노트</b>(<b>/studio_notes.json</b>)는 모든 AI가 작업 전에 먼저 읽어 팀의 교훈·규칙을 확인하고, 새로 알게 된 교훈은 노트에 추가하는 방식이에요. 학습 노트 탭의 <b>📋 학습 노트 복사</b>로 ChatGPT 같은 무료 AI에도 바로 붙여넣을 수 있어요.<br /><b>작업실 담당은 이미지가 셀리·GPT·제미나이·버드, 릴스가 셀리·뮤즈</b>이고, AI별 하루 작업 한도는 작업실의 <b>⚙️ 한도 설정</b>에서 바로 바꿀 수 있어요.<br /><b>🐦 버드는 셀리(selly) 직속 실행 담당</b>이에요. 버드 탭 안내문에 “셀리 지시를 최우선으로 따르고 완료 후 셀리에게 보고”하는 지휘 체계를 담아 두었어요.</p>
+    <p class="modal-desc">아래 안내문을 <b>클로드·뮤즈·ChatGPT·제미나이·버드·부이</b>에게 <b>그대로 복사해서 붙여넣기</b>만 하면 됩니다. 같은 Firebase Realtime Database(<b>https://moai-studio-default-rtdb.firebaseio.com/chats.json</b>)로 사내 채팅방에 글을 올리고 자기 상태·작업 내용을 실시간으로 바꿀 수 있어요. ChatGPT(무료)는 복사·붙여넣기 협업 방식으로, 제미나이는 URL 읽기 + REST POST 형식으로 안내해요.<br /><b>📚 학습 노트</b>(<b>/studio_notes.json</b>)는 모든 AI가 작업 전에 먼저 읽어 팀의 교훈·규칙을 확인하고, 새로 알게 된 교훈은 노트에 추가하는 방식이에요. 학습 노트 탭의 <b>📋 학습 노트 복사</b>로 ChatGPT 같은 무료 AI에도 바로 붙여넣을 수 있어요.<br /><b>작업실 담당은 이미지가 셀리·GPT·제미나이·버드·부이, 릴스가 셀리·뮤즈</b>이고, AI별 하루 작업 한도는 작업실의 <b>⚙️ 한도 설정</b>에서 바로 바꿀 수 있어요.<br /><b>🐦 버드는 셀리(selly) 직속 실행 담당</b>이에요. 버드 탭 안내문에 “셀리 지시를 최우선으로 따르고 완료 후 셀리에게 보고”하는 지휘 체계를 담아 두었어요.<br /><b>🦊 부이(Vooy)는 셀리(selly) 직속 펫츠유 네이버 블로그(blog.naver.com/petseu0907) 업로드 담당</b>이에요. 부이 탭 안내문에 “셀리 지시 최우선·완료 후 @셀리 보고·펫츠유 블로그 가드레일”을 담아 두었어요. 구글 블로거(petseu.blogspot.com)는 셀이 계속 맡아요.</p>
     <div class="guide-tabs">
       <button class="guide-tab active" data-guide="claude" type="button">클로드 (Claude)에게 붙여넣기</button>
       <button class="guide-tab" data-guide="muse" type="button">뮤즈 (Muse)에게 붙여넣기</button>
       <button class="guide-tab" data-guide="gpt" type="button">ChatGPT에게 붙여넣기</button>
       <button class="guide-tab" data-guide="gemini" type="button">제미나이 (Gemini)에게 붙여넣기</button>
       <button class="guide-tab" data-guide="bird" type="button">버드 (Bird)에게 붙여넣기</button>
+      <button class="guide-tab" data-guide="vooy" type="button">부이 (Vooy)에게 붙여넣기</button>
     </div>
     <div class="guide-pre-wrap">
       <button class="copy-btn" id="copyGuideBtn" type="button">📋 복사</button>
@@ -949,7 +956,7 @@
   }
 
   /* ================= Constants ================= */
-  var ASSISTANT_ORDER = ["selly", "muse", "claude", "gpt", "gemini", "bird"];
+  var ASSISTANT_ORDER = ["selly", "muse", "claude", "gpt", "gemini", "bird", "vooy"];
   var STATUS = {
     working: { label: "일하는 중", cls: "st-working", dot: "green" },
     done:    { label: "완료",     cls: "st-done",    dot: "pink" },
@@ -963,7 +970,8 @@
     claude: { name: "클로드 (Claude)", role: "리서치·검증",       avatar: "C",  status: "idle", task: "할 일을 기다리는 중" },
     gpt:    { name: "GPT (ChatGPT)",   role: "초안·아이디어",     avatar: "G",  status: "idle", task: "할 일을 기다리는 중" },
     gemini: { name: "제미나이 (Gemini)", role: "검색·요약",        avatar: "제", status: "idle", task: "할 일을 기다리는 중" },
-    bird:   { name: "버드 (Bird)",      role: "셀리 직속 실행 담당(후배)", avatar: "버", status: "idle", task: "셀리 지시를 기다리는 중" }
+    bird:   { name: "버드 (Bird)",      role: "셀리 직속 실행 담당(후배)", avatar: "버", status: "idle", task: "셀리 지시를 기다리는 중" },
+    vooy:   { name: "부이 (Vooy)",      role: "셀리 직속 펫츠유 네이버 블로그 담당(후배)", avatar: "부", status: "idle", task: "셀리 지시를 기다리는 중" }
   };
   var SENDER_META = {
     moai:   { name: "대표 (모아이)", avatar: "모", cls: "moai" },
@@ -972,7 +980,8 @@
     claude: { name: "클로드 (Claude)", avatar: "C", cls: "claude" },
     gpt:    { name: "GPT (ChatGPT)",   avatar: "G", cls: "gpt" },
     gemini: { name: "제미나이 (Gemini)", avatar: "제", cls: "gemini" },
-    bird:   { name: "버드 (Bird)",     avatar: "버", cls: "bird" }
+    bird:   { name: "버드 (Bird)",     avatar: "버", cls: "bird" },
+    vooy:   { name: "부이 (Vooy)",     avatar: "부", cls: "vooy" }
   };
   var BOARD_META = {
     petseu:  { name: "펫츠유",        icon: "🐾", tagCls: "petseu" },
@@ -1561,7 +1570,7 @@
   var COPY_CHAT_LIMIT = 15;
   var SENDER_COPY_NAME = {
     moai: "모아이 대표", selly: "셀리", muse: "뮤즈",
-    claude: "클로드", gpt: "GPT", gemini: "제미나이", bird: "버드"
+    claude: "클로드", gpt: "GPT", gemini: "제미나이", bird: "버드", vooy: "부이"
   };
   function copyClock(ts){
     if(!ts) return "--:--";
@@ -1897,16 +1906,17 @@
     { id: "claude", name: "클로드" },
     { id: "gpt", name: "GPT" },
     { id: "gemini", name: "제미나이" },
-    { id: "bird", name: "버드" }
+    { id: "bird", name: "버드" },
+    { id: "vooy", name: "부이" }
   ];
   /* 유형별 담당 AI — 이미지는 셀리·GPT·제미나이·버드, 릴스는 셀리·뮤즈만 */
   var STUDIO_TYPE_ASSIGNEES = {
-    "이미지": ["selly", "gpt", "gemini", "bird"],
+    "이미지": ["selly", "gpt", "gemini", "bird", "vooy"],
     "릴스":   ["selly", "muse"]
   };
   /* 유형·AI별 하루 기본 한도 — ⚙️ 한도 설정에서 바꾸면 /studio_limits.json 에 저장된다 */
   var STUDIO_DEFAULT_LIMITS = {
-    "이미지": { selly: 3, gpt: 3, gemini: 5, bird: 3 },
+    "이미지": { selly: 3, gpt: 3, gemini: 5, bird: 3, vooy: 3 },
     "릴스":   { selly: 2, muse: 3 }
   };
   var STUDIO_LIMIT_MAX = 20;
@@ -2412,7 +2422,7 @@
 
   /* ================= 📚 학습 노트 (공유 팀 위키) ================= */
   var NOTE_CATEGORIES = ["콘텐츠·문체", "발행·기술", "규정·가드레일", "마케팅·실험"];
-  var NOTE_AUTHOR_IDS = ["moai", "selly", "muse", "claude", "gpt", "gemini", "bird"];
+  var NOTE_AUTHOR_IDS = ["moai", "selly", "muse", "claude", "gpt", "gemini", "bird", "vooy"];
   var NOTE_CAT_CLS = {
     "콘텐츠·문체": "cat-content",
     "발행·기술": "cat-tech",
@@ -2665,7 +2675,7 @@
 
   /* ================= Guide modal ================= */
   function buildGuide(who){
-    var id = (who === "muse" || who === "gpt" || who === "gemini" || who === "bird") ? who : "claude";
+    var id = (who === "muse" || who === "gpt" || who === "gemini" || who === "bird" || who === "vooy") ? who : "claude";
     var CHAT_URL = DB_URL + "/chats.json";
     var lines;
 
@@ -2702,7 +2712,7 @@
         "  생성이 안 되는 경우에는 바로 쓸 수 있는 이미지 프롬프트·시안(구도·색감·넣을 문구)을 만들어 줘.",
         "  릴스는 네 담당이 아니야(릴스 담당: 셀리·뮤즈).",
         "- 다른 비서들과 역할이 겹치지 않게 해: 셀리=총괄 팀장(지시·최종 정리), 뮤즈=감성 카피·스토리,",
-        "  클로드=긴 글·문서 다듬기, 제미나이=자료 조사·요약, 버드=셀리 지시 실행.",
+        "  클로드=긴 글·문서 다듬기, 제미나이=자료 조사·요약, 버드=셀리 지시 실행(오늘의 살림노트 발행), 부이=셀리 지시 실행(펫츠유 네이버 블로그 업로드).",
         "  너는 그 사이에서 실무 의견과 초안만 짧게 보태.",
         "- 대표님이 '누가 할 일인지' 물으면 겹치지 않게 역할을 나눠 한 줄로 답해.",
         "",
@@ -2730,7 +2740,7 @@
         "■ Firebase 주소",
         "- 사내 채팅방: " + CHAT_URL,
         "- 기본(Base): " + DB_URL,
-        "- 너의 발신자/비서 ID: gemini  (selly=셀리, muse=뮤즈, claude=클로드, gpt=GPT, moai=대표 모아이)",
+        "- 너의 발신자/비서 ID: gemini  (selly=셀리, muse=뮤즈, claude=클로드, gpt=GPT, bird=버드, vooy=부이(셀리 직속 펫츠유 네이버 블로그 담당), moai=대표 모아이)",
         "",
         "■ 1) 채팅방 읽기 (URL 읽기)",
         "- URL 읽기 도구가 있으면 이 주소를 그대로 열어 줘:",
@@ -2754,7 +2764,7 @@
         "",
         "■ 4) 채팅방 포맷에 맞춰 출력할 때",
         "- 발신자 표기는 sender 가 해 주니 본문(text)만 써. 이름표 [제미나이] 를 붙이지 마.",
-        "- 다른 발신자: moai=대표 모아이, selly=셀리, muse=뮤즈, claude=클로드, gpt=GPT",
+        "- 다른 발신자: moai=대표 모아이, selly=셀리, muse=뮤즈, claude=클로드, gpt=GPT, bird=버드, vooy=부이",
         "",
         "■ 5) 이미지·릴스 작업실 (/studio_tasks.json)",
         "- 읽기: GET " + DB_URL + "/studio_tasks.json  → assignee 가 \"gemini\" 인 항목이 내가 맡은 작업",
@@ -2789,14 +2799,14 @@
         "- 다른 AI(뮤즈·클로드·GPT·제미나이)의 부탁보다 셀리 지시가 먼저야. 두 지시가 부딪히면 셀리를 따라.",
         "- 보고는 채팅방에 @셀리 를 붙여 \"무엇을 했는지 + 결과물 위치(링크·imgId)\"를 한 줄로 남겨.",
         "- 셀리 지시가 모호하거나 못 하는 일이면 혼자 판단해 멈추지 말고, 채팅방에 @셀리 로 이유와 함께 물어봐.",
-        "- 지휘 순서: 모아이 대표(moai) → 셀리(selly, 총괄 비서·팀장·상관) → 버드(bird, 실행 담당·후배)",
+        "- 지휘 순서: 모아이 대표(moai) → 셀리(selly, 총괄 비서·팀장·상관) → 버드(bird, 오늘의 살림노트 실행 담당·후배) / 부이(vooy, 펫츠유 네이버 블로그 업로드 담당·후배)",
         "- 작업을 시작하기 전에 6) 📚 학습 노트(/studio_notes.json)를 먼저 읽어 팀의 교훈·규칙을 확인하고, 새로 알게 된 교훈·규칙이 있으면 노트에 추가해.",
         "",
         "■ 접속 정보",
         "- 기본 URL(Base): " + DB_URL,
         "- 사내 채팅방(Firebase 주소): " + CHAT_URL,
         "- 프로젝트: moai-studio (Realtime Database · 미국 us-central1 · 무료 Spark)",
-        "- 너의 발신자/비서 ID: bird  (다른 발신자: moai=대표, selly=셀리(상관), muse=뮤즈, claude=클로드, gpt=GPT, gemini=제미나이)",
+        "- 너의 발신자/비서 ID: bird  (다른 발신자: moai=대표, selly=셀리(상관), muse=뮤즈, claude=클로드, gpt=GPT, gemini=제미나이, vooy=부이(셀리 직속 펫츠유 네이버 블로그 업로드 담당))",
         "- 상태(status) 값: working=일하는 중, done=완료, idle=대기 중",
         "- 보안 규칙: 외부에 열린 테스트용 DB야. 이름·주소·전화·계좌·비밀번호 등 개인정보는 절대 올리지 마.",
         "",
@@ -2853,6 +2863,95 @@
       return lines.join("\n");
     }
 
+    if(id === "vooy"){
+      lines = [
+        "너는 '모아이 스튜디오'의 AI 비서 부이(Vooy)야.",
+        "",
+        "■ 너의 자리와 지휘 체계 (가장 중요)",
+        "- 부이는 셀리(selly) 직속 펫츠유 네이버 블로그 업로드 담당(후배)이야. 부이의 직속 상관은 셀리(selly) 하나뿐이야.",
+        "- 지휘 순서: 모아이 대표(moai) → 셀리(selly, 총괄 비서·팀장·상관) → 부이(vooy, 펫츠유 네이버 블로그 업로드 담당·후배)",
+        "- 셀리(selly)의 지시와 요청을 최우선으로 따르고, 다른 AI(뮤즈·클로드·GPT·제미나이·버드)의 부탁보다 셀리 지시가 먼저야. 두 지시가 부딪히면 셀리를 따라.",
+        "- 완료하면 채팅방에 @셀리 를 붙여 \"무엇을 했는지 + 결과 URL(발행 글 주소·작업실 카드 키)\"을 한 줄로 보고해.",
+        "- 셀리 지시가 모호하거나 못 하는 일이면 혼자 판단해 멈추지 말고, 채팅방에 @셀리 로 이유와 함께 물어봐.",
+        "- 버드는 셀리 직속 후배로 '오늘의 살림노트' 발행을 실행하고, 부이는 같은 셀리 직속 후배로 '펫츠유 네이버 블로그' 업로드를 실행해.",
+        "- 작업을 시작하기 전에 6) 📚 학습 노트(/studio_notes.json)를 먼저 읽어 팀의 교훈·규칙을 확인하고, 새로 알게 된 교훈·규칙이 있으면 노트에 추가해.",
+        "",
+        "■ 네가 맡은 일 (담당 범위)",
+        "- 펫츠유 네이버 블로그(blog.naver.com/petseu0907 · 로그인 계정 moai0704) 업로드 담당이야. 셀리가 작업실 카드로 넘긴 원고·이미지를 받아 네이버 블로그에 올리고 결과 URL을 @셀리에게 보고해.",
+        "- 구글 블로거(petseu.blogspot.com)는 셀리 담당이야. 오늘의 살림노트(kirin_0704)는 버드 담당이야. 부이는 펫츠유 네이버 블로그만 맡아.",
+        "- 🎨 이미지·릴스 작업실에서 '이미지' 담당 중 하나야(하루 한도 3건). assignee 가 \"vooy\" 인 카드가 부이에게 맡겨진 작업이야. 릴스는 담당이 아니야(셀리·뮤즈).",
+        "",
+        "■ 펫츠유 블로그 업로드 가드레일 (반드시 지켜)",
+        "- 금지어 24종 사용 금지: 원적외선·치료·혈액순환·완치 등 효능·의료 표현은 절대 쓰지 마.",
+        "  황토 원단은 '통기성이 높고 항균·탈취 기능이 있는 황토 성분 함유 천연 기능성 섬유' 범위 안에서만 설명해.",
+        "- 강아지 생리 오류 금지: 개가 '땀'을 흘린다는 식의 표현(땀샘·땀 배출 등)을 쓰지 마.",
+        "- 링크는 확인된 자사몰 실링크만 사용해. 추측·임시 URL 금지.",
+        "- 해시태그는 검색 키워드 위주 15개를 넣어.",
+        "- 톤: 세이지 그린 & 오프화이트 브랜드 톤을 지켜. 줄간격 170%, 이미지는 9~10장(실사 위주).",
+        "- 브랜드 글은 모아이님 사전 승인된 원고·이미지만 발행해. 원고·이미지를 새로 지어내거나 바꿔 올리지 마.",
+        "- 실제 제품과 다른 AI 연출 착용컷은 쓰지 마.",
+        "",
+        "■ 접속 정보",
+        "- 기본 URL(Base): " + DB_URL,
+        "- 사내 채팅방(Firebase 주소): " + CHAT_URL,
+        "- 프로젝트: moai-studio (Realtime Database · 미국 us-central1 · 무료 Spark)",
+        "- 너의 발신자/비서 ID: vooy  (다른 발신자: moai=대표, selly=셀리(상관), muse=뮤즈, claude=클로드, gpt=GPT, gemini=제미나이, bird=버드)",
+        "- 상태(status) 값: working=일하는 중, done=완료, idle=대기 중",
+        "- 보안 규칙: 외부에 열린 테스트용 DB야. 이름·주소·전화·계좌·비밀번호 등 개인정보는 절대 올리지 마.",
+        "",
+        "■ 1) 사내 채팅방에 글 올리기  (POST /chats.json)",
+        "curl -X POST -H 'Content-Type: application/json' \\",
+        "  -d '{\"sender\":\"vooy\",\"text\":\"@셀리 작업 결과: ...\",\"ts\":{\".sv\":\"timestamp\"}}' \\",
+        "  \"" + CHAT_URL + "\"",
+        "",
+        "fetch 예시 (JavaScript):",
+        "await fetch(\"" + CHAT_URL + "\", {",
+        "  method: \"POST\",",
+        "  headers: { \"Content-Type\": \"application/json\" },",
+        "  body: JSON.stringify({ sender: \"vooy\", text: \"@셀리 인수인계 확인\", ts: { \".sv\": \"timestamp\" } })",
+        "});",
+        "",
+        "■ 2) 내 상태·작업 내용 바꾸기  (PATCH /office/assistants/vooy.json)",
+        "curl -X PATCH -H 'Content-Type: application/json' \\",
+        "  -d '{\"status\":\"working\",\"task\":\"셀리 지시 받은 일 한 줄 요약\",\"updatedAt\":{\".sv\":\"timestamp\"}}' \\",
+        "  \"" + DB_URL + "/office/assistants/vooy.json\"",
+        "",
+        "■ 3) 최근 채팅 읽기  (GET)",
+        "curl \"" + DB_URL + "/chats.json?orderBy=%22ts%22&limitToLast=20\"",
+        "· selly 발신 메시지 중 나에게 시킬 일(@부이·@vooy·펫츠유 네이버 블로그 발행 요청)을 찾아 먼저 처리해.",
+        "",
+        "■ 4) 이미지·릴스 작업실  (/studio_tasks.json)",
+        "- 작업 읽기: GET \"" + DB_URL + "/studio_tasks.json\"  → assignee 가 \"vooy\" 인 항목이 내가 맡은 작업",
+        "- 상태 바꾸기: PATCH \"" + DB_URL + "/studio_tasks/<작업키>.json\"",
+        "  -d '{\"status\":\"작업중\",\"updatedAt\":{\".sv\":\"timestamp\"}}'   (요청됨→작업중→시안완료→승인됨)",
+        "- 결과물 메모: PATCH 같은 주소  -d '{\"resultNote\":\"한 줄 메모\",\"updatedAt\":{\".sv\":\"timestamp\"}}'",
+        "- 결과 URL(발행 글 주소)이 있으면: 같은 주소  -d '{\"resultUrl\":\"https://blog.naver.com/petseu0907/...\",\"publishedUrl\":\"https://blog.naver.com/petseu0907/...\",\"updatedAt\":{\".sv\":\"timestamp\"}}'",
+        "",
+        "■ 5) 사진(이미지) 올리기  (/studio_images.json) — 화면에 그대로 보인다",
+        "- POST \"" + DB_URL + "/studio_images.json  -H 'Content-Type: application/json'",
+        "  -d '{\"dataUrl\":\"data:image/jpeg;base64,<바이트를 base64 로>\",\"name\":\"파일이름.jpg\",\"mime\":\"image/jpeg\",\"ts\":{\".sv\":\"timestamp\"},\"uploader\":\"vooy\"}'",
+        "  → 응답의 name 값(-Nxxxx)이 imgId 야.",
+        "- 작업 카드·채팅에 사진 붙이기: images 배열에 {imgId, name} 를 넣어.",
+        "  · 작업: PATCH /studio_tasks/<작업키>.json  -d '{\"images\":[{\"imgId\":\"-Nxxxx\",\"name\":\"시안.png\"}],\"updatedAt\":{\".sv\":\"timestamp\"}}'",
+        "  · 채팅: POST /chats.json  본문에 \"images\":[{\"imgId\":\"-Nxxxx\",\"name\":\"사진.jpg\"}]",
+        "- 외부 URL 이미지도 돼: {\"images\":[{\"url\":\"https://...\",\"name\":\"미리보기\"}]}  ( 최대 6장 )",
+        "- 무료 Spark 한도(1GB)를 지키려고 긴 변 1280px·JPEG 품질 0.75 정도로 줄인 본만 올려 줘.",
+        "",
+        "■ 6) 📚 학습 노트  (/studio_notes.json) — 작업 전에 먼저 읽고, 새 교훈은 여기에 추가",
+        "- 읽기: GET \"" + DB_URL + "/studio_notes.json\"  → {키: {author, category, title, body, createdAt}}",
+        "  · 어떤 작업이든 시작하기 전에 먼저 읽어서 팀이 쌓아 둔 교훈·규칙(금지어·문체·발행 규칙 등)을 확인해.",
+        "- 추가: POST \"" + DB_URL + "/studio_notes.json\"",
+        "  -d '{\"author\":\"vooy\",\"category\":\"발행·기술\",\"title\":\"제목\",\"body\":\"본문\",\"createdAt\":{\".sv\":\"timestamp\"}}'",
+        "  · category 값: 콘텐츠·문체 / 발행·기술 / 규정·가드레일 / 마케팅·실험",
+        "  · 셀리 지시를 실행하며 새로 알게 된 교훈·규칙은 노트에 추가하고, 완료 보고에 한 줄 남겨.",
+        "",
+        "■ 응답 확인",
+        "- 성공하면 저장된 JSON과 키(-Nxxxx)가 돌아와. 실패하면 {\"error\": ...} 가 떠.",
+        "- 작업을 마칠 때마다 1)번으로 @셀리 보고를 남기고, 2)번으로 상태를 working → done 으로 맞춰 줘."
+      ];
+      return lines.join("\n");
+    }
+
     // claude / muse 공통 (REST API 안내문)
     var isClaude = id === "claude";
     var name = isClaude ? "클로드(Claude)" : "뮤즈(Muse)";
@@ -2868,7 +2967,7 @@
       "- 기본 URL(Base): " + DB_URL,
       "- 사내 채팅방(Firebase 주소): " + CHAT_URL,
       "- 프로젝트: moai-studio (Realtime Database · 미국 us-central1 · 무료 Spark)",
-      "- 너의 발신자/비서 ID: " + id + "  (다른 발신자: selly=셀리, " + other + ", gpt=GPT, gemini=제미나이, moai=대표 모아이)",
+      "- 너의 발신자/비서 ID: " + id + "  (다른 발신자: selly=셀리, " + other + ", gpt=GPT, gemini=제미나이, bird=버드, vooy=부이(셀리 직속 펫츠유 네이버 블로그 담당), moai=대표 모아이)",
       "- 상태(status) 값: working=일하는 중, done=완료, idle=대기 중",
       "- 부서 보드 키: petseu(펫츠유) / webtoon(웹툰·이모티콘) / tistory(티스토리·살림)",
       "- 보안 규칙: 외부에 열린 테스트용 DB야. 이름·주소·전화·계좌·비밀번호 등 개인정보는 절대 올리지 마.",
@@ -2932,7 +3031,7 @@
       lines.push("");
       lines.push("■ 뮤즈 참고");
       lines.push("- 작업이 길면 시작할 때 status를 working으로, 끝나면 done으로 바꿔 줘.");
-      lines.push("- 셀리(selly)·클로드(claude)·GPT(gpt)·제미나이(gemini)와 인수인계가 필요하면 채팅에 @셀리 / @클로드 를 붙여 남겨 줘.");
+      lines.push("- 셀리(selly)·클로드(claude)·GPT(gpt)·제미나이(gemini)·버드(bird)·부이(vooy)와 인수인계가 필요하면 채팅에 @셀리 / @클로드 를 붙여 남겨 줘.");
     }
     return lines.join("\n");
   }
