@@ -196,14 +196,21 @@
 </div>
 <script>
 (function () {
-  // 익명 집계(쿠키·개인정보 없음, 타임스탬프만 기록)
+  // 익명 집계(쿠키·개인정보 없음, 타임스탬프·유입 회차만 기록)
   var BASE = "https://moai-studio-default-rtdb.firebaseio.com/sample_stats/kirin_cleaning_v1";
+  var from = "";
+  try {
+    var raw = new URLSearchParams(location.search).get("from");
+    if (raw && /^[A-Za-z0-9-]{1,16}$/.test(raw)) from = raw;
+  } catch (e) {}
   function track(name) {
     try {
+      var body = { ts: Date.now() };
+      if (from) body.from = from;
       fetch(BASE + "/" + name + ".json", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ts: Date.now() }),
+        body: JSON.stringify(body),
         keepalive: true
       }).catch(function () {});
     } catch (e) {}
